@@ -1,0 +1,38 @@
+// El giro es visual. El enlace funciona con puntero, teclado y pantallas táctiles.
+(() => {
+    const {el,market:{novels,link,price,money,url}}=window.LHDD;
+    const shelf=document.querySelector('#books .books');
+    novels.forEach((p,i)=>{
+        const article=el('article',undefined,'book physical-book');
+        article.style.setProperty('--binding',['#56331d','#183839','#6d2520','#303c49'][i]);
+        const cover=link(url(p),undefined,'physical-stage');
+        cover.setAttribute('aria-label','Ver detalle de '+p.name);
+        const volume=el('span',undefined,'physical-volume');
+        const spine=el('span',undefined,'physical-spine');
+        spine.append(el('span',p.name+' · '+p.roman));
+        for(const back of [false,true]){
+            const face=el('span',undefined,'physical-face physical-'+(back?'back':'front'));
+            const im=el('img');
+            im.src=back?p.alternate:p.img;
+            im.alt=back?'Contraportada de '+p.name:p.alt;
+            im.width=p.width;im.height=p.height;
+            im.decoding='async';
+            im.fetchPriority=back?'low':'auto';
+            face.append(im);
+            volume.append(face);
+        }
+        for(const side of ['pages','top','bottom'])volume.append(el('span',undefined,'physical-'+side));
+        volume.append(spine);
+        cover.append(volume);
+        const title=el('h3');
+        title.append(link(url(p),p.name));
+        const desc=el('p',p.description,'resumen-libro');
+        desc.id='book-desc-'+i;
+        cover.setAttribute('aria-describedby',desc.id);
+        const preview=link('saga.html?libro='+p.number+'#v2-reader','Leer fragmento','leer-libro');
+        preview.setAttribute('aria-label','Leer fragmento de '+p.name);
+        const cost=link(url(p),'Desde '+money(price(p)),'mc-book-price');
+        article.append(cover,title,desc,cost,preview);
+        shelf.append(article);
+    });
+})();

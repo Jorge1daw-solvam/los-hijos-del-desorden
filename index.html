@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100f10">
+  <title>Los Hijos del Desorden · La saga</title>
+  <meta name="description" content="Entre las nubes de Celesta y las calderas de Nárveth, una brújula apunta al lugar que los mapas han borrado. Explora los cuatro libros de Los Hijos del Desorden.">
+  <link href="assets/identidad/brujula.svg" rel="icon" type="image/svg+xml">
+  <link rel="preload" href="assets/identidad/medallon-dos-ciudades.webp" as="image">
+  <link rel="preload" href="assets/identidad/fondo-general.webp" as="image">
+  <link rel="preload" href="assets/fuentes/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link href="css/letras.css" rel="stylesheet">
+  <link href="css/base.css" rel="stylesheet">
+  <link href="css/componentes.css" rel="stylesheet">
+  <link href="css/modulos.css" rel="stylesheet">
+  <link href="css/editorial.css" rel="stylesheet">
+  <link href="css/personajes-archivo.css" rel="stylesheet">
+  <link href="css/personalizacion.css" rel="stylesheet">
+  <link href="css/inicio.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/mercado.css">
+</head>
+<body data-document-page="inicio" data-mode="neutral" data-page="inicio">
+  <a class="v4-skip" href="#v4-main">Saltar al contenido</a>
+  <div id="cabecera-comun"></div>
+  <main id="v4-main" tabindex="-1">
+    <section class="entrada" aria-label="Los Hijos del Desorden" data-city="inicio">
+      <div class="panorama" aria-hidden="true">
+        <div class="origen"></div><div class="cielo"></div><div class="calderas"></div>
+        <div class="sombra"></div><div class="chispas"></div>
+      </div>
+      <div class="marco">
+        <div class="relato">
+          <div class="presentacion">
+            <h1><img alt="Los Hijos del Desorden" src="assets/identidad/titulo.svg" width="1250" height="339"></h1>
+            <div class="filete" aria-hidden="true"><i></i><img alt="" src="assets/identidad/brujula.svg"><i></i></div>
+            <p class="lema">El vapor une. El humo divide.</p>
+            <div class="mandos">
+              <a class="placa brillo" href="saga.html">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-2v15q5-1 10 2 5-3 10-2V4q-6-1-10 2v15M5 8q2-.3 4 1M5 11q2-.3 4 1m6-3q2-1.3 4-1m-4 4q2-1.3 4-1"/></svg>
+                Explorar la saga
+              </a>
+              <button class="placa cristal" id="ed-trailer-open" type="button">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>
+                Ver tráiler
+              </button>
+            </div>
+          </div>
+          <div class="seleccion" hidden>
+            <button type="button" class="volver">Los Hijos del Desorden</button>
+            <h2 id="nombre-ciudad"></h2>
+            <p id="retrato-ciudad"></p>
+            <div class="grupo-local"></div>
+            <div class="mandos">
+              <a class="placa brillo" id="entrar-ciudad"></a>
+              <a class="placa cristal" id="ver-archivo">Personajes</a>
+            </div>
+          </div>
+        </div>
+        <div class="mecanismo">
+          <div id="instrumento"></div>
+          <div class="selector" role="group" aria-label="Elegir ciudad">
+            <button type="button" data-choice="celesta" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2m-15.6 0 2.2-2.2M17.6 6.4l2.2-2.2"/></svg> Celesta
+            </button>
+            <span class="separador" aria-hidden="true"></span>
+            <button type="button" data-choice="narveth" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.5 2.8 2.2 1L19 4.3 21.7 7l-1.5 2.2 1 2.3 2.1.5v3l-2.5.5-1.1 2.2 1.2 2-2.8 2.4-2.1-1.6-2.1.8-.5 2.4H10l-.6-2.6-2.1-1-2.1 1.4-2.5-2.7 1.6-2.3-.9-2.2-2.5-.6v-3.4l2.7-.5 1-2.2-1.5-2 2.8-2.4 2.1 1.5 1.6-.6z" transform="translate(.5 -.4) scale(.95)"/><circle cx="12" cy="12" r="4"/></svg> Nárveth
+            </button>
+          </div>
+          <p class="pie-giro">Gira el emblema para cambiar de ciudad</p>
+        </div>
+      </div>
+      <div class="nudo" aria-hidden="true"><span></span></div>
+    </section>
+    <div role="status" class="lectura" id="anuncio"></div>
+    <section id="books" class="biblioteca" aria-labelledby="tit-libros">
+      <h2 id="tit-libros" class="rotulo">Los libros de la saga</h2>
+      <div class="books"></div>
+    </section>
+    <section class="elenco" aria-labelledby="tit-reparto">
+      <h2 id="tit-reparto" class="rotulo">Los protagonistas</h2>
+      <div class="retratos"></div>
+      <a class="placa cristal" id="mas-personajes" href="personajes.html">Todos los personajes</a>
+    </section>
+    <section class="mundo" aria-labelledby="tit-mundo">
+      <h2 id="tit-mundo" class="rotulo">Explora el universo</h2>
+      <div class="enlaces">
+        <a href="atlas.html"><img loading="lazy" src="assets/ciudades/celesta/panoramicas/01-amanecer.webp" alt=""><b>Atlas</b></a>
+        <a href="facciones.html"><img loading="lazy" src="assets/saga/ilustraciones/el-camino-de-la-rebelion.webp" alt=""><b>Facciones</b></a>
+        <a href="galeria.html"><img loading="lazy" src="assets/saga/ilustraciones/el-observatorio-olvidado.webp" alt=""><b>Galería</b></a>
+      </div>
+      <div class="prensa">
+        <a href="periodicos.html?ciudad=celesta">La Gaceta de Celesta</a>
+        <span class="separador" aria-hidden="true"></span>
+        <a href="periodicos.html?ciudad=hollin">La Voz del Hollín</a>
+      </div>
+    </section>
+  </main>
+  <div id="pie-comun"></div>
+  <script defer src="js/comun/estructura.js"></script>
+  <script defer src="js/comun/comun.js"></script>
+  <script defer src="datos/productos.js"></script>
+  <script defer src="js/comun/mercado.js"></script>
+  <script defer src="js/comun/carrito.js"></script>
+  <script defer src="js/comun/visor-imagenes.js"></script>
+  <script defer src="js/comun/navegacion.js"></script>
+  <script defer src="datos/personajes.js"></script>
+  <script defer src="datos/relaciones.js"></script>
+  <script defer src="datos/universo.js"></script>
+  <script defer src="js/personajes/expedientes-archivo.js"></script>
+  <script defer src="js/paginas/libros.js"></script>
+  <script defer src="js/paginas/portada.js"></script>
+</body>
+</html>

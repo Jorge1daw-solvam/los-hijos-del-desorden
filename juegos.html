@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <link href="assets/identidad/brujula.svg" rel="icon" type="image/svg+xml"/>
+  <link rel="preload" href="assets/fuentes/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin/>
+  <link href="css/letras.css" rel="stylesheet"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#17110d" name="theme-color"/>
+  <meta content="Los Hijos del Desorden: dos ciudades, un mismo cielo y una rebelión." name="description"/>
+  <title>
+   Juegos · Los Hijos del Desorden
+  </title>
+  <link href="css/base.css" rel="stylesheet"/>
+  <link href="css/componentes.css" rel="stylesheet"/>
+  <link href="css/modulos.css" rel="stylesheet"/>
+  <link href="css/editorial.css" rel="stylesheet"/>
+  <link href="css/expedientes.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/personalizacion.css">
+  <link rel="stylesheet" href="css/mercado.css">
+ </head>
+ <body data-document-page="juegos" data-mode="neutral" data-page="juegos">
+  <a class="v4-skip" href="#v4-main">
+   Saltar al contenido
+  </a>
+  <!-- Cabecera compartida: js/comun/estructura.js -->
+  <div id="cabecera-comun">
+  </div>
+  <!-- CONTENIDO DE ESTA PÁGINA. Puedes editar o quitar secciones completas. -->
+  <main id="v4-main" tabindex="-1">
+   <section class="view active" id="view-neutral">
+    <section class="section" data-nav-label="Juegos originales" id="games">
+     <div class="shell">
+      <div class="gamebox copper-frame">
+       <div>
+        <div class="eyebrow">
+         Prueba de acceso
+        </div>
+        <h3>
+         ¿A qué ciudad perteneces?
+        </h3>
+        <p>
+         Responde a tres decisiones y descubre si tu lugar está entre las nubes o junto a las calderas.
+        </p>
+       </div>
+       <div class="game-actions">
+        <button class="btn" id="startQuiz">
+         Iniciar prueba
+        </button>
+       </div>
+      </div>
+      <div class="quiz" id="quiz">
+       <div class="eyebrow" id="quizStep">
+        Pregunta 1 de 3
+       </div>
+       <h3 class="serif" id="quizQuestion">
+        ¿Qué salvarías primero?
+       </h3>
+       <div class="quiz-options" id="quizOptions">
+       </div>
+       <div aria-live="polite" class="quiz-result" id="quizResult">
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="section v2-section" data-nav-label="Misiones" id="v2-games">
+     <div class="shell">
+      <div class="eyebrow">
+       Archivo del Desorden · edición 2.0
+      </div>
+      <h2>
+       Misiones del Desorden
+      </h2>
+      <p>
+       Cuatro desafíos nuevos, con recompensas por primera victoria.
+      </p>
+      <div class="v2-grid">
+       <article class="v2-panel">
+        <h3>
+         Ruta de dirigibles
+        </h3>
+        <p>
+         Usa las flechas o los controles para esquivar obstáculos durante 15 segundos.
+        </p>
+        <canvas aria-label="Juego de dirigibles" height="220" id="flight" tabindex="0" width="480">
+        </canvas>
+        <div>
+         <button class="btn" id="flight-start">
+          Despegar
+         </button>
+         <button class="btn secondary" id="flight-up">
+          ↑
+         </button>
+         <button class="btn secondary" id="flight-down">
+          ↓
+         </button>
+        </div>
+        <p aria-live="polite" id="flight-status">
+        </p>
+       </article>
+       <article class="v2-panel">
+        <h3>
+         Las calderas
+        </h3>
+        <p>
+         Gira cada conducto hasta conectar el circuito de izquierda a derecha.
+        </p>
+        <div id="pipe-board">
+        </div>
+        <button class="btn" id="pipe-reset">
+         Nuevo circuito
+        </button>
+        <p aria-live="polite" id="pipe-status">
+        </p>
+       </article>
+       <article class="v2-panel">
+        <h3>
+         Código del Desorden
+        </h3>
+        <p>
+         Retrocede tres letras en el alfabeto A–Z para descifrar el mensaje.
+        </p>
+        <strong id="cipher-text">
+        </strong>
+        <form id="cipher-form">
+         <input aria-label="Mensaje descifrado" id="cipher-answer" required=""/>
+         <button class="btn">
+          Descifrar
+         </button>
+        </form>
+        <button class="btn secondary" id="cipher-next">
+         Otro mensaje
+        </button>
+        <p aria-live="polite" id="cipher-status">
+        </p>
+       </article>
+       <article class="v2-panel">
+        <h3>
+         Historias del Desorden
+        </h3>
+        <p id="story-text">
+        </p>
+        <div id="story-options">
+        </div>
+        <button class="btn secondary" id="story-reset">
+         Reiniciar aventura
+        </button>
+       </article>
+      </div>
+     </div>
+    </section>
+   </section>
+  </main>
+  <div id="pie-comun">
+  </div>
+  <div aria-hidden="true" class="transition" id="transition">
+   <div class="transition-mark">
+    LOS HIJOS DEL DESORDEN
+   </div>
+  </div>
+  <div aria-hidden="true" class="ambient">
+  </div>
+  <script defer src="js/comun/estructura.js">
+  </script>
+  <script defer src="js/comun/comun.js">
+  </script>
+  <script defer src="datos/productos.js">
+  </script>
+  <script defer src="js/comun/mercado.js"></script>
+  <script defer src="js/comun/carrito.js">
+  </script>
+  <script defer src="js/comun/visor-imagenes.js">
+  </script>
+  <script defer src="js/comun/navegacion.js">
+  </script>
+  <script defer src="js/juegos/juegos-originales.js">
+  </script>
+  <script defer src="js/juegos/juego-dirigible.js"></script>
+  <script defer src="js/juegos/juego-tuberias.js"></script>
+  <script defer src="js/juegos/juego-cifrado.js"></script>
+  <script defer src="js/juegos/juego-aventura.js"></script>
+ </body>
+</html>

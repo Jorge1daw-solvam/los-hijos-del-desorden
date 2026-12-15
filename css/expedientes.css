@@ -1,0 +1,157 @@
+/* Technical atlas and expanded dossiers: homepage unchanged */
+
+.v41-atlas-panel,.v41-lore,.v41-atlas-index {
+    margin: 2rem 0;
+    padding: clamp(16px,3vw,30px);
+    border: 1px solid #9a7148;
+    border-radius: 4px;
+    background: linear-gradient(135deg,#171f25,#11161b);
+    color: #e9d8bd;
+}
+
+.v41-atlas-panel h3,.v41-lore h3,.v41-atlas-index h3 {
+    color: #e5b678;
+}
+
+.v41-plan-buttons,.v41-plan-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.v41-plan-buttons button[aria-pressed=true] {
+    background: #76502c;
+    color: #fff4d8;
+    border-color: #e5ba79;
+}
+
+.v41-atlas-panel figure {
+    margin: 15px 0;
+}
+
+.v41-atlas-panel img {
+    width: 100%;
+    height: auto;
+    max-height: 720px;
+    object-fit: contain;
+    display: block;
+    background: #11191e;
+}
+
+.v41-atlas-panel figcaption {
+    padding: 10px 0;
+    font-size: 1rem;
+    color: #e5d6bd;
+}
+
+.v41-full-body {
+    width: 100%;
+    max-height: 580px;
+    object-fit: contain !important;
+    background: #241e19;
+    border: 1px solid #967247;
+    display: block;
+    margin: 10px 0;
+}
+
+.v41-lore li {
+    margin: 10px 0;
+}
+
+.v41-lore small {
+    display: block;
+    color: #cead84;
+    margin-top: 12px;
+}
+
+.v41-plan-viewer {
+    max-width: min(95vw,1250px);
+    max-height: 94vh;
+    background: #14212a;
+    color: #f2dec1;
+    border: 1px solid #c29766;
+    padding: 16px;
+    overflow: auto;
+}
+
+.v41-plan-viewer::backdrop {
+    background: #000c;
+}
+
+.v41-plan-viewer img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+}
+
+.v41-plan-viewer.zoom img {
+    width: 160%;
+    max-width: none;
+}
+
+.v41-plan-viewer .v41-plan-actions {
+    position: sticky;
+    top: 0;
+    background: #14212a;
+    padding: 5px;
+    z-index: 2;
+}
+
+.v41-arc-list {
+    padding-left: 1.35rem;
+}
+
+.v41-arc-list li {
+    margin: 12px 0;
+}
+
+.v41-arc-list strong {
+    color: #e5b678;
+}
+
+.v41-arc-list p {
+    margin: 4px 0 0;
+}
+
+.v4-paper h5 {
+    font-size: 1.05rem;
+    margin: 16px 0 6px;
+}
+
+body .v41-atlas-panel h3,body .v41-lore h3,body .v41-atlas-index h3 {
+    color: #f0c88f !important;
+}
+
+body .v41-atlas-panel>p,body .v41-atlas-panel .eyebrow,body .v41-lore p,body .v41-atlas-index>p {
+    color: #e2d4bd !important;
+}
+
+.v41-view-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.v41-view-toggle button[aria-pressed=true] {
+    background: #76502c;
+    border-color: #e5ba79;
+    color: #fff4d8;
+}
+
+.v41-dossier-art {
+    margin: 0;
+}
+
+.v41-dossier-art img {
+    height: min(520px,55vh);
+    width: 100%;
+    object-fit: contain !important;
+    background: #201b17;
+}
+
+.v41-dossier-art .btn {
+    margin-top: 10px;
+}

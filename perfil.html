@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <link href="assets/identidad/brujula.svg" rel="icon" type="image/svg+xml"/>
+  <link rel="preload" href="assets/fuentes/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin/>
+  <link href="css/letras.css" rel="stylesheet"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#17110d" name="theme-color"/>
+  <meta content="Los Hijos del Desorden: dos ciudades, un mismo cielo y una rebelión." name="description"/>
+  <title>
+   Área personal · Los Hijos del Desorden
+  </title>
+  <link href="css/base.css" rel="stylesheet"/>
+  <link href="css/componentes.css" rel="stylesheet"/>
+  <link href="css/modulos.css" rel="stylesheet"/>
+  <link href="css/editorial.css" rel="stylesheet"/>
+  <link href="css/expedientes.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/personalizacion.css">
+  <link rel="stylesheet" href="css/mercado.css">
+ </head>
+ <body data-document-page="perfil" data-mode="neutral" data-page="perfil">
+  <a class="v4-skip" href="#v4-main">
+   Saltar al contenido
+  </a>
+  <!-- Cabecera compartida: js/comun/estructura.js -->
+  <div id="cabecera-comun">
+  </div>
+  <!-- CONTENIDO DE ESTA PÁGINA. Puedes editar o quitar secciones completas. -->
+  <main id="v4-main" tabindex="-1">
+   <section class="view active" id="view-neutral">
+    <section class="section v2-section" data-nav-label="Pasaporte y logros" id="v2-citizen">
+     <div class="shell">
+      <div class="eyebrow">
+       Archivo del Desorden · edición 2.0
+      </div>
+      <h2>
+       Pasaporte de ciudadano
+      </h2>
+      <p>
+       Crea tu identidad ficticia. El progreso se conserva en este navegador.
+      </p>
+      <form class="v2-panel" id="citizen-form">
+       <label>
+        Alias
+        <input id="citizen-name" maxlength="35" required=""/>
+       </label>
+       <label>
+        Ciudad
+        <select id="citizen-city">
+         <option>
+          Celesta
+         </option>
+         <option>
+          Nárveth
+         </option>
+        </select>
+       </label>
+       <label>
+        Profesión
+        <select id="citizen-job">
+         <option>
+          Cartógrafo
+         </option>
+         <option>
+          Ingeniero
+         </option>
+         <option>
+          Archivista
+         </option>
+         <option>
+          Mensajero
+         </option>
+        </select>
+       </label>
+       <button class="btn">
+        Guardar pasaporte
+       </button>
+      </form>
+      <div aria-live="polite" class="v2-panel" id="citizen-status">
+      </div>
+      <div class="v2-grid" id="achievements">
+      </div>
+     </div>
+    </section>
+    <section class="section" data-nav-label="Pedidos" id="pedidos">
+      <div class="shell">
+        <h2>Mis pedidos de prueba</h2>
+        <p>Los últimos 20 pedidos de este navegador. No se realizan cobros ni envíos.</p>
+        <div id="mis-pedidos"></div>
+      </div>
+    </section>
+    <section class="section" data-nav-label="Favoritos" id="collection">
+     <div class="shell">
+      <h2>
+       Mi colección
+      </h2>
+      <p>
+       Guarda tus artículos favoritos desde los mercados de las ciudades.
+      </p>
+      <div id="saved-items">
+      </div>
+      <button class="btn secondary" id="refresh-saved">
+       Actualizar colección
+      </button>
+     </div>
+    </section>
+   </section>
+  </main>
+  <div id="pie-comun">
+  </div>
+  <div aria-hidden="true" class="transition" id="transition">
+   <div class="transition-mark">
+    LOS HIJOS DEL DESORDEN
+   </div>
+  </div>
+  <div aria-hidden="true" class="ambient">
+  </div>
+  <script defer src="js/comun/estructura.js">
+  </script>
+  <script defer src="js/comun/comun.js">
+  </script>
+  <script defer src="datos/productos.js">
+  </script>
+  <script defer src="js/comun/mercado.js"></script>
+  <script defer src="js/comun/carrito.js">
+  </script>
+  <script defer src="js/comun/visor-imagenes.js">
+  </script>
+  <script defer src="js/comun/navegacion.js">
+  </script>
+  <script defer src="js/paginas/perfil.js">
+  </script>
+ <script defer src="js/comun/favoritos.js"></script>
+ </body>
+</html>

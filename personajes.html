@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <link href="assets/identidad/brujula.svg" rel="icon" type="image/svg+xml"/>
+  <link rel="preload" href="assets/fuentes/CormorantGaramond_700Bold.woff" as="font" type="font/woff" crossorigin/>
+  <link href="css/letras.css" rel="stylesheet"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#17110d" name="theme-color"/>
+  <meta content="Los Hijos del Desorden: dos ciudades, un mismo cielo y una rebelión." name="description"/>
+  <title>
+   Personajes · Los Hijos del Desorden
+  </title>
+  <link href="css/base.css" rel="stylesheet"/>
+  <link href="css/componentes.css" rel="stylesheet"/>
+  <link href="css/modulos.css" rel="stylesheet"/>
+  <link href="css/editorial.css" rel="stylesheet"/>
+  <link href="css/expedientes.css" rel="stylesheet"/>
+  <link href="css/personajes-archivo.css" rel="stylesheet"/>
+  <link href="css/personalizacion.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/mercado.css">
+ </head>
+ <body data-document-page="personajes" data-mode="neutral" data-page="personajes">
+  <a class="v4-skip" href="#v4-main">
+   Saltar al contenido
+  </a>
+  <!-- Cabecera compartida: js/comun/estructura.js -->
+  <div id="cabecera-comun">
+  </div>
+  <!-- CONTENIDO DE ESTA PÁGINA. Puedes editar o quitar secciones completas. -->
+  <main id="v4-main" tabindex="-1">
+   <section class="view active" id="view-neutral">
+    <section class="section archivo-personajes" data-nav-label="Archivo" id="all-characters">
+     <div class="shell">
+      <header class="ap-intro">
+       <div>
+        <div class="ap-kicker">
+         ARCHIVO DEL DESORDEN
+         <span>
+          ◆
+         </span>
+         REGISTRO DE IDENTIDADES
+        </div>
+        <h1>
+         Personajes
+        </h1>
+        <p>
+         Conoce a quienes desafían el orden, lo sostienen… o lo destruyen.
+        </p>
+       </div>
+       <div class="ap-stamp">
+        <span aria-hidden="true">
+         ⚙
+        </span>
+        <div>
+         CELESTA &amp; NÁRVETH
+         <small>
+          Expedientes de la saga
+         </small>
+        </div>
+       </div>
+      </header>
+      <div aria-label="Filtros de personajes" class="ap-toolbar">
+       <div aria-label="Ciudad" class="ap-city-filter" role="group">
+        <button aria-pressed="true" data-city="todas" type="button">
+         Todos
+        </button>
+        <button aria-pressed="false" data-city="celesta" type="button">
+         ✧ Celesta
+        </button>
+        <button aria-pressed="false" data-city="hollin" type="button">
+         ⚙ Nárveth
+        </button>
+       </div>
+       <div class="ap-fields">
+        <label>
+         Buscar
+         <input id="ap-search" placeholder="Nombre, profesión…" type="search"/>
+        </label>
+        <label>
+         Rol narrativo
+         <select id="ap-role">
+          <option value="">
+           Todos los roles
+          </option>
+         </select>
+        </label>
+        <label>
+         Afiliación
+         <select id="ap-aff">
+          <option value="">
+           Todas las afiliaciones
+          </option>
+         </select>
+        </label>
+        <button class="ap-reset" id="ap-reset" type="button">
+         Restablecer
+        </button>
+       </div>
+      </div>
+      <div class="ap-list-head">
+       <p aria-live="polite" id="ap-count">
+       </p>
+       <button aria-pressed="false" id="ap-protagonists" type="button">
+        ✦ Solo protagonistas
+       </button>
+      </div>
+      <!-- Catálogo: los datos se editan en datos/personajes.js. -->
+      <div class="ap-grid" id="ap-grid">
+      </div>
+      <p hidden="" id="ap-empty">
+       No hay personajes con esos filtros.
+      </p>
+     </div>
+     <template id="ap-featured-copy">
+      <span data-id="0">
+       Cartógrafo, piloto y primer gran punto de vista de la saga.
+      </span>
+      <span data-id="17">
+       Ingeniero de la Resistencia y fuerza central del conflicto.
+      </span>
+      <span data-id="6">
+       Música, códigos y un vínculo que cambia el rumbo de la historia.
+      </span>
+      <span data-id="9">
+       Ingeniera de redes y referente de la ciudad del humo negro.
+      </span>
+     </template>
+    </section>
+    <section class="section v2-section ap-relations" data-nav-label="Relaciones" id="v2-relations">
+     <div class="shell">
+      <div class="eyebrow">
+       Archivo del Desorden
+      </div>
+      <h2>
+       Red de relaciones
+      </h2>
+      <p>
+       Elige un nombre para descubrir qué le une a los habitantes de ambas ciudades.
+      </p>
+      <div class="v2-rel-layout">
+       <div class="v2-names" id="relation-names">
+       </div>
+       <div class="v2-panel" id="relation-detail">
+       </div>
+      </div>
+     </div>
+    </section>
+   </section>
+  </main>
+  <div id="pie-comun">
+  </div>
+  <div aria-hidden="true" class="transition" id="transition">
+   <div class="transition-mark">
+    LOS HIJOS DEL DESORDEN
+   </div>
+  </div>
+  <div aria-hidden="true" class="ambient">
+  </div>
+  <script defer="" src="js/comun/estructura.js">
+  </script>
+  <script defer="" src="js/comun/comun.js">
+  </script>
+  <script defer="" src="datos/productos.js">
+  </script>
+  <script defer src="js/comun/mercado.js"></script>
+  <script defer="" src="js/comun/carrito.js">
+  </script>
+  <script defer="" src="js/comun/visor-imagenes.js">
+  </script>
+  <script defer="" src="js/comun/navegacion.js">
+  </script>
+  <script defer="" src="datos/personajes.js">
+  </script>
+  <script defer="" src="datos/relaciones.js">
+  </script>
+  <script defer="" src="datos/universo.js">
+  </script>
+  <script defer="" src="js/personajes/expedientes-archivo.js">
+  </script>
+  <script defer="" src="js/personajes/archivo-personajes.js">
+  </script>
+  <script defer="" src="js/personajes/relaciones.js">
+  </script>
+ </body>
+</html>

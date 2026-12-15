@@ -1,0 +1,12 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#efbc7c">
+<defs>
+ <linearGradient id="metal" x1="0%" y1="0%" x2="90%" y2="100%"><stop stop-color="#ffe2a8"/><stop offset=".46" stop-color="#b9703b"/><stop offset=".7" stop-color="#efb87a"/><stop offset="1" stop-color="#95542a"/></linearGradient>
+ <g id="axis"><path d="M50 1L58 42 50 50 42 42Z" fill="#402519" stroke-width="1.6"/><path d="M50 1V50L42 42Z" fill="url(#metal)" stroke="none"/></g>
+</defs>
+<circle cx="50" cy="50" r="36" fill="#17100c" stroke="url(#metal)" stroke-width="5"/>
+<circle cx="50" cy="50" r="39" stroke="url(#metal)" stroke-width="8" stroke-dasharray="8.168 7.148" transform="rotate(5 50 50)"/>
+<circle cx="50" cy="50" r="29" stroke-width="1.6"/><circle cx="50" cy="50" r="26" stroke-width="3.5" stroke-dasharray=".9 2.5"/>
+<path d="M29 29L50 40 71 29 60 50 71 71 50 60 29 71 40 50Z" fill="url(#metal)"/>
+<use href="#axis"/><use href="#axis" transform="rotate(90 50 50)"/><use href="#axis" transform="rotate(180 50 50)"/><use href="#axis" transform="rotate(270 50 50)"/>
+<circle cx="50" cy="50" r="8" fill="#432012" stroke-width="2"/><circle cx="50" cy="50" r="4" fill="url(#metal)" />
+</svg>
