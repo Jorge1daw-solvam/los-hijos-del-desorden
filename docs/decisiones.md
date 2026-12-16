@@ -19,3 +19,7 @@ Sincronizar el lector con los enlaces y el historial, revisar los marcapáginas 
 Se creó develop desde main. Se propone reservar main para versiones estables y develop para integrar trabajo revisado. Crear desde develop una rama por tarea, con nombres como `feat/nombre`, `fix/nombre` o `docs/nombre`. Revisar diferencias y pruebas antes de integrar. No se han creado ramas de ejemplo ni configurado protecciones remotas.
 
 El orden del [plan](roadmap.md), la presentación de los cuentos y cualquier cambio en la visibilidad de la tienda o los juegos quedan a decisión de Jorge.
+
+## Integración y fase 2
+
+Jorge aprobó integrar las correcciones 1A y 1B en develop y comenzar la optimización de rendimiento.
