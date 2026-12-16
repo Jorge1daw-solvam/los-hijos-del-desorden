@@ -1,0 +1,13 @@
+# Decisiones y límites
+
+## Confirmado por Jorge para la fase 0
+
+- La lectura juvenil guía las prioridades. Mantener el universo, las ilustraciones, los cuatro libros y la identidad de ambas ciudades.
+- Conservar HTML, CSS y JavaScript. Juegos sencillos y complementarios. Sin motores nuevos, infraestructura comercial ni cobros.
+- Solo organización, configuración de desarrollo y documentación. Sin cambios funcionales, despliegue ni integración en main. El paso a la siguiente fase requiere aprobación.
+
+## Organización propuesta
+
+Se creó develop desde main. Se propone reservar main para versiones estables y develop para integrar trabajo revisado. Crear desde develop una rama por tarea, con nombres como `feat/nombre`, `fix/nombre` o `docs/nombre`. Revisar diferencias y pruebas antes de integrar. No se han creado ramas de ejemplo ni configurado protecciones remotas.
+
+El orden del [plan](roadmap.md), la presentación de los cuentos y cualquier cambio en la visibilidad de la tienda o los juegos quedan a decisión de Jorge.

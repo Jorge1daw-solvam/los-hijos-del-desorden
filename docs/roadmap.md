@@ -1,8 +1,15 @@
-# Roadmap propuesto
+# Plan propuesto para revisión
 
-1. Incorporar los archivos originales completos y establecer una línea base.
-2. Revisar navegación, consola, recursos, accesibilidad y diseño móvil.
-3. Probar emblema, selección de ciudad, fichas, carrito, favoritos y persistencia.
-4. Priorizar mejoras según Jorge; conservar el canon y la estética.
-5. Revisar juegos, atlas y catálogo. Si se solicita comercio real, diseñar backend y validación de servidor antes de activar pagos.
-6. Trabajar por ramas, pruebas y revisión antes de integrar.
+Fase 0 completada. Los siguientes pasos requieren aprobación. La dificultad es relativa al código existente. Los [hallazgos](auditoria.md) justifican el orden.
+
+| Fase y prioridad | Tarea y criterio de aceptación | Impacto | Dificultad | Archivos principales |
+|---|---|---|---|---|
+| 1A · Alta | Corregir el color del párrafo del lector. Medir al menos 4,5:1 en ambos modos y comprobar los cuatro libros en móvil y escritorio. | Alto, permite leer la muestra | Baja | css/componentes.css, revisar css/base.css |
+| 1B · Alta | Sincronizar pestañas, enlace de fragmento, historial y recuperación. Probar I → II → enlace I, recarga y Atrás. Actualizar avisos y estado accesible del modo nocturno. | Alto, evita abrir otro volumen | Media | js/paginas/lector.js, js/paginas/libros.js, saga.html |
+| 2 · Alta | Medir las solicitudes iniciales y diferir recursos fuera de vista. Repetir la medición en frío y conservar giro, fondos y portada visibles. | Alto en conexiones móviles | Media | index.html, css/inicio.css, js/paginas/libros.js, js/paginas/galeria.js, js/paginas/fondos-saga.js |
+| 3 · Media | Revisar encabezados, foco, teclado y movimiento reducido. Verificar un título principal claro por página y retorno del foco al cerrar fichas. | Alto para navegación asistida | Media | Ocho HTML identificados en la auditoría, js/comun/navegacion.js, js/personajes/expedientes-archivo.js |
+| 3 · Media | Probar el acceso a un fragmento desde inicio con lectores nuevos. Acordar qué cuentos ofrecer. Aclarar el carácter de prueba antes del trámite y comprobar que jugar o registrarse sea opcional. | Alto para el objetivo editorial | Baja para evaluación | index.html, saga.html, datos/lecturas.js, tienda.html, js/comun/carrito.js |
+| 4 · Media | Probar guardado bloqueado y favoritos tras cambios de título. Diseñar compatibilidad con los datos anteriores si se adoptan identificadores estables. | Medio, protege progreso local | Media | js/comun/favoritos.js, js/comun/mercado.js, js/paginas/perfil.js |
+| 4 · Baja | Comparar expedientes y ramas sin uso antes de simplificar. Revisar atlas y minijuegos existentes sin ampliar mecánicas. | Medio para mantenimiento | Media | js/personajes/, js/paginas/archivo-local.js, js/paginas/atlas.js, js/juegos/ |
+
+Empezar por 1A. Es una corrección localizada, medible y de beneficio inmediato para quien abre la primera muestra. Revisar cada cambio por separado antes de integrar.

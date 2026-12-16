@@ -13,3 +13,12 @@ Inventario del ZIP original: 188 archivos, 15 páginas HTML, 11 hojas CSS, 41 ar
 - assets/: atlas, ciudades, fuentes con sus licencias, identidad, libros, merchandising, personajes y saga.
 
 El inventario no demuestra que todos los flujos funcionen. No hay servidor o base de datos en el ZIP. Ejecutar localmente desde la raíz con python3 -m http.server 8000 y revisar en navegador.
+
+## Flujo verificado en b07c6f7
+
+El recuento en Git coincide con el inventario e incluye 121 archivos en assets/. Las páginas cargan scripts clásicos. El orden importa porque los módulos consumen objetos globales como `window.LHDD` y `LHDD_LECTURAS`. La cabecera y el pie se generan en `js/comun/estructura.js`.
+
+- Inicio → `js/paginas/portada.js` sincroniza el parámetro ciudad, el emblema y el reparto. La rotación se define en `css/personalizacion.css`.
+- Estantería → `js/paginas/libros.js` enlaza fichas por producto y muestras por número de libro. `js/paginas/lector.js` toma los fragmentos de `datos/lecturas.js`.
+- Catálogo → `datos/productos.js` alimenta mercado, tienda, detalle y carrito. El perfil reúne pasaporte, logros, favoritos y pedidos de prueba.
+- Almacenamiento por origen → `lhdd2:` para marcapáginas, ciudadano y progreso, `favorito:` por nombre, `lhdd-cart` para la cesta y `lhdd-v4-effects` para efectos de ciudad. Cambiar navegador, puerto o dominio puede dar la impresión de pérdida de datos.

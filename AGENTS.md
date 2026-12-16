@@ -1,5 +1,9 @@
 # Los Hijos del Desorden — reglas para Codex
 
+## Inicio y cierre de sesión
+Antes de editar, comprueba directorio, remoto de lectura y escritura, rama, último commit y cambios con `pwd`, `git remote -v`, `git branch -avv`, `git log -1 --oneline` y `git status -sb --ignored`. Consulta [estado](docs/estado.md), README y la documentación del área. Conserva los cambios ajenos separados. Comprueba el remoto antes de publicar y no integres en main sin autorización.
+Al terminar una tarea significativa, actualiza el estado, la referencia revisada y los documentos afectados. Distingue decisiones aprobadas de propuestas. Usa commits descriptivos en español con prefijo (docs, feat, fix, refactor o test).
+
 ## Proyecto
 Web de la saga steampunk de Jorge. La versión original usa HTML, CSS y JavaScript, con datos en datos/, scripts en js/ y recursos en assets/. Antes de editar, revisar el código real y el estado de Git. No migrar el stack sin autorización.
 
