@@ -103,3 +103,13 @@ body:is([data-page="personajes"],[data-page="inicio"]) #all-characters {padding-
     .ap-toolbar {grid-template-columns:auto minmax(0,1fr);align-items:end;gap:20px;}
     .ap-city-filter {padding-bottom:2px;}
 }
+
+@media (max-width:980px), (pointer:coarse) {
+    .ap-dossier .ap-control,.ap-dossier .ap-tab { min-height:44px; }
+    .ap-dossier .ap-dossier-bar { padding:6px 12px; }
+    .ap-dossier-bar .ap-control { flex:none; white-space:nowrap; }
+    .ap-dossier { scroll-padding-top:64px; }
+}
+@media (max-height:480px) {
+    .ap-dossier-left { position:static; }
+}

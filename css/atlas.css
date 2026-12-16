@@ -798,3 +798,35 @@ body[data-page=celesta] #view-hollin,body[data-page=celesta] #view-neutral,body[
 body[data-mode=neutral] .modebar {
     display: none !important;
 }
+
+/* El plano se desplaza dentro del visor sin arrastrar sus controles. */
+.atlas44 dialog[open] .frame {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(96dvh - 2px);
+}
+.atlas44 dialog .toolbar,.atlas44 dialog .caption {
+    flex: none;
+}
+@media (max-width:980px), (pointer:coarse) {
+    .atlas44 .ctl {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    .atlas44 .pin,.atlas44 .pin.landmark {
+        min-width: 26px;
+        min-height: 26px;
+    }
+}
+@media (max-height:480px) {
+    .atlas44 dialog .toolbar {
+        gap: 4px;
+        padding: 4px 8px;
+    }
+    .atlas44 dialog .tools {
+        gap: 4px;
+    }
+    .atlas44 dialog .caption {
+        padding: 4px 8px;
+    }
+}

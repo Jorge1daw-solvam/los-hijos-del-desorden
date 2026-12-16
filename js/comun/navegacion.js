@@ -10,9 +10,19 @@
         menu.setAttribute('aria-expanded','false');
         universe.open=false;
     }
+    // Al cambiar de diseño, descartar el estado del menú anterior.
+    matchMedia('(max-width: 980px)').addEventListener('change', event => {
+        const focused = document.activeElement;
+        closeMenu();
+        if (event.matches && nav.contains(focused))
+            menu.focus();
+        else if (!event.matches && focused === menu)
+            nav.querySelector('a').focus();
+    });
     menu.onclick = () => {
         if (nav.classList.contains('abierto')) return closeMenu();
         nav.classList.add('abierto');
+        nav.scrollTop = 0;
         menu.setAttribute('aria-expanded','true');
     };
     document.addEventListener('click', e => {
