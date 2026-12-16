@@ -28,3 +28,7 @@ El recuento en Git coincide con el inventario e incluye 121 archivos en assets/.
 En `saga.html?libro=2&fragmento=2#v2-reader` ambos índices empiezan en 1. Omitir fragmento abre el primero. Las pestañas, los controles de página y la recuperación actualizan el historial. Al volver con Atrás o Adelante se reconstruye la vista desde la URL sin añadir entradas. Se conserva `lhdd2:bookmark` con índices bi y pi desde cero.
 
 Para repetir la prueba principal, abrir el enlace del I, seleccionar II, avanzar y guardar. Pulsar «Leer fragmento» del I en la estantería. Debe verse I (1/2), Atrás debe recuperar II (2/2) y Adelante debe mostrar I (1/2). Continuar lectura y recargar deben mantener II (2/2).
+
+## Carga de imágenes desde la fase 2
+
+`LHDD.nearViewport` ejecuta una acción una vez por elemento al aproximarse a la pantalla (180 px de margen vertical, 120 en galería). Si falta IntersectionObserver se ejecuta de inmediato. La galería desconecta la observación previa al filtrar. Las contraportadas se piden con el foco o el puntero y el giro espera la carga. El carrusel conserva el primer fondo en HTML, espera la decodificación del siguiente y suspende el temporizador fuera de pantalla.

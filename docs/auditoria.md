@@ -39,3 +39,26 @@ Quedan sin probar otros navegadores, móviles físicos, lector de pantalla, reco
 - Copia nueva de Jorge1daw-solvam/los-hijos-del-desorden. Solo main remota al inicio. Historial de cuatro commits desde 0be783e hasta b07c6f7. Sin pendientes ni ignorados locales en esta copia. Se verificaron reglas de exclusión para entornos, claves, registros y node_modules. La búsqueda por patrones de claves privadas, tokens y contraseñas en los cuatro commits solo señaló variables de juego y de interfaz. No garantiza ausencia de secretos.
 - Validación conjunta con tomllib de 58 TOML únicos con name, description y developer_instructions no vacíos. Nueve perfiles iniciales y 49 incorporados en 61fe3cc. Quince desactivan shell_tool, opción reconocida por Codex CLI 0.172.0-alpha.2. No asignarles pruebas de terminal que requieran esa herramienta.
 - Un subagente con función de QA revisó estáticamente el lector. La prueba dinámica se hizo por separado. Sin errores estructurales detectados. No se verificó la carga automática de cada perfil ni la disponibilidad de recursos externos de Claude Code. Véase [procedencia y licencia](agentes.md).
+
+## Fase 2 · Carga inicial
+
+Comparación de f7ea8ff y 093f009 con Chromium y servidor HTTP local. Una navegación por combinación en un contexto nuevo sin caché, sin desplazamiento ni interacción. Medición 1,7 s después del evento load, antes de la rotación automática. Suma de encodedBodySize de entradas resource, en MB decimales, sin HTML principal ni cabeceras. Las reducciones se calcularon antes de redondear.
+
+| Página | Ventana | MB antes | MB después | Reducción | Recursos antes → después |
+|---|---|---:|---:|---:|---:|
+| Inicio | 360 × 800 | 11,09 | 3,47 | 68,8 % | 50 → 36 |
+| Saga | 360 × 800 | 9,93 | 2,29 | 76,9 % | 40 → 29 |
+| Galería | 360 × 800 | 11,95 | 3,00 | 74,9 % | 39 → 27 |
+| Inicio | 1366 × 800 | 11,09 | 4,87 | 56,1 % | 50 → 38 |
+| Saga | 1366 × 800 | 9,99 | 1,01 | 89,9 % | 41 → 28 |
+| Galería | 1366 × 800 | 16,59 | 8,02 | 51,7 % | 53 → 33 |
+
+Para repetir, aplicar el mismo procedimiento en cada revisión y evaluar en el navegador al terminar la espera.
+
+```js
+performance.getEntriesByType('resource').reduce((total, entry) => total + entry.encodedBodySize, 0)
+```
+
+La primera fila de portadas está más cerca del borde inferior en la vista estrecha de Saga. Por ello se descargan dos portadas antes que en escritorio. La galería de escritorio muestra diez imágenes inicialmente y aún consume 8 MB. Los recursos se solicitan al explorar el resto de la página. Este ensayo no mide tiempos reales en una red móvil ni el consumo total de una sesión. Una primera interacción puede esperar a la red.
+
+En ambas ventanas se comprobaron selección de ciudades con teclado, retratos, enlaces ilustrados, cuatro fondos manuales, carga de contraportadas por foco o puntero, sección de novedades y galería (98 entradas, primera y última imagen, filtro, búsqueda y visor). Sin errores HTTP ni excepciones observadas en esos recorridos. En escritorio se verificaron también el avance automático, la rotación del libro, la preferencia de movimiento reducido y el funcionamiento de Saga sin IntersectionObserver. Pasaron las pruebas del lector y sus 32 comprobaciones de contraste. Los 41 scripts pasaron node --check.

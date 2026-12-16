@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## Sin publicar · Fase 2
+
+- Inicio, saga y galería aplazan las imágenes fuera de vista. El giro de libros espera a la contraportada y los fondos automáticos se pausan fuera de pantalla. Se mantienen los archivos originales.
+
 ## Sin publicar · Fase 1B
 
 - El enlace y el historial siguen el libro y el fragmento visibles, incluso al recuperar un marcapáginas. Se mantienen los enlaces anteriores.
