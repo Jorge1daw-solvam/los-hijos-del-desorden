@@ -23,3 +23,7 @@ El orden del [plan](roadmap.md), la presentación de los cuentos y cualquier cam
 ## Integración y fase 2
 
 Jorge aprobó integrar las correcciones 1A y 1B en develop y comenzar la optimización de rendimiento.
+
+## Fase 3
+
+Jorge aprobó la integración de la fase 2 y continuar con la revisión de accesibilidad, navegación y experiencia de lectura.
