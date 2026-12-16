@@ -95,7 +95,7 @@ body[data-mode=neutral]:not([data-page=inicio]) #view-neutral {
     margin-bottom: 26px;
 }
 
-.v4-heading h2 {
+.v4-heading :is(h1,h2) {
     margin: .4em 0;
     font-size: clamp(34px,5vw,58px);
     line-height: 1.04;

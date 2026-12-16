@@ -14,8 +14,8 @@ body[data-page=inicio]{color:#f9ddbf;background:#100f10}
 .marco{width:min(90%,1530px);margin:auto;min-height:clamp(550px,44.4vw,765px);display:grid;grid-template-columns:54% 46%;align-items:center;justify-items:center;position:relative;padding:clamp(28px,2.1vw,42px) 0 clamp(32px,2.9vw,54px)}
 .relato{width:100%;text-align:center;display:grid;align-content:center;justify-items:center;position:relative;padding-bottom:1.6vw}
 .presentacion{width:100%}
-.presentacion h1{width:100%;margin:0;padding:0;line-height:1}
-.presentacion h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 6px #000b)}
+.titulo-saga:not(.solo-lectores){width:100%;margin:0;padding:0;line-height:1}
+.titulo-saga img{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 6px #000b)}
 .filete{color:#dc995e;display:flex;align-items:center;justify-content:center;gap:14px;margin:-.35vw 0 .4vw}
 .filete img{width:clamp(29px,2.6vw,48px)}
 .filete i,.rotulo:before,.rotulo:after{width:24%;height:1px;background:linear-gradient(90deg,transparent,#c98142 85%);position:relative}
@@ -100,7 +100,7 @@ body[data-page=inicio]{color:#f9ddbf;background:#100f10}
   .sombra{background:linear-gradient(0deg,#0c0d0ffa,transparent 27%,#100e0cd9 70%,#100e0cb0),linear-gradient(90deg,#0d0c0b7d,transparent 85%)}
   .entrada:not([data-city=inicio]) .sombra{background:linear-gradient(0deg,#0d0e11,transparent 29%,#0b0d12cb 57%,#0f1013de)}
   .panorama>div{background-position:49% 50%}
-  .presentacion h1{width:98%;margin:auto}
+  .titulo-saga:not(.solo-lectores){width:98%;margin:auto}
   .filete{margin:1px 0 0}
   .filete img{width:25px}
   .lema{font-size:clamp(1.42rem,5.6vw,1.95rem);margin:8px 0 22px}

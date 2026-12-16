@@ -12,7 +12,8 @@
             document.getElementById('quizResult').textContent = '';
             quiz.classList.add('open');
             renderQuestion();
-            quiz.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            quiz.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'center' });
         };
     function renderQuestion() {
         const q = questions[qi];
@@ -40,10 +41,12 @@
                     b.textContent = 'Explorar mi ciudad';
                     b.onclick = () => location.href = score >= 2 ? 'celesta.html' : 'narveth.html';
                     opts.appendChild(b);
+                    document.getElementById('quizQuestion').focus();
                 }
             };
             opts.appendChild(b);
         });
+        document.getElementById('quizQuestion').focus({ preventScroll: qi === 0 });
     }
     function playRoute() {
         const r = ['La corriente del este es estable. Ruta despejada: has llegado al puerto alto.', 'Una bolsa de niebla cubre los puentes. Reduce presión y busca el faro de cobre.', 'Has elegido una corriente descendente. El mapa te conduce hacia Nárveth.'];

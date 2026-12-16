@@ -9,6 +9,8 @@
         d.replaceChildren();
         let h = document.createElement('h2');
         h.textContent = card.querySelector('h3').textContent;
+        h.id = 'archivo-local-titulo';
+        d.setAttribute('aria-labelledby', h.id);
         d.append(h);
         let art = card.querySelector('img,svg');
         if (art) {

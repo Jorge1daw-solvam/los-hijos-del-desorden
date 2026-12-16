@@ -109,6 +109,7 @@
         seal.dataset.side=city;
         seal.setAttribute('aria-label','Girar el emblema y descubrir '+cities[opposite].name);
         $$('.selector button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===city)));
+        $('.titulo-saga').classList.toggle('solo-lectores', !initial);
         $('.presentacion').hidden=!initial;
         $('.seleccion').hidden=initial;
         const archive='personajes.html'+(initial?'':'?ciudad='+city);

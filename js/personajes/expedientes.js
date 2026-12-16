@@ -12,7 +12,9 @@
         const i = c.id;
         if (!dossier.open)
             dossierFocus = document.activeElement;
+        dossier.setAttribute('aria-label', 'Expediente de ' + c.name);
         dossier.replaceChildren();
+        dossier.scrollTop = 0;
         const bar = el('div', undefined, 'v4-dialog-bar');
         bar.append(el('div', 'EXPEDIENTE ' + String(i + 1).padStart(2, '0') + ' / ' + persons().length, 'eyebrow'), btn('Cerrar ✕', () => dossier.close()));
         const layout = el('div', undefined, 'v4-dossier-layout'), left = el('div'), right = el('div');
@@ -74,6 +76,7 @@
         dossier.append(bar, layout);
         if (!dossier.open)
             dossier.showModal();
+        bar.querySelector('button').focus();
     }
     dossier.addEventListener('close', () => dossierFocus?.focus?.());
     window.LHDD.openDossier = openDossier;
