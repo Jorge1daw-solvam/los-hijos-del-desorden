@@ -152,8 +152,9 @@ body .full-city-hero .hero-inner h1 em{font-size:clamp(2rem,3.8vw,3.5rem)}
 }
 /* Las noticias tienen enlaces reales y se apilan en ventanas estrechas. */
 #news .news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-#news .news-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:320px;padding:clamp(22px,3vw,45px);background:linear-gradient(0deg,#0e1216 0%,#0e1114c2 61%,#0a0c0f35 100%),url(../assets/ciudades/celesta/panoramicas/01-amanecer.webp) center/cover}
-#news .news-card:last-child{background-image:linear-gradient(0deg,#0e1216 0%,#0e1114cc 61%,#0a0c0f35 100%),url(../assets/ciudades/narveth/panoramicas/02-calles-y-talleres.webp)}
+#news .news-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:320px;padding:clamp(22px,3vw,45px)}
+#news.loaded .news-card{background:linear-gradient(0deg,#0e1216 0%,#0e1114c2 61%,#0a0c0f35 100%),url(../assets/ciudades/celesta/panoramicas/01-amanecer.webp) center/cover}
+#news.loaded .news-card:last-child{background-image:linear-gradient(0deg,#0e1216 0%,#0e1114cc 61%,#0a0c0f35 100%),url(../assets/ciudades/narveth/panoramicas/02-calles-y-talleres.webp)}
 #news .news-card .eyebrow{font-size:.875rem;letter-spacing:.1em;color:var(--cobre)}
 #news .news-card h3{margin:8px 0 12px;font-size:clamp(1.6rem,2vw,2rem);text-wrap:balance}
 #news .news-card p{font-size:1rem;color:#fcf1e4;line-height:1.55}

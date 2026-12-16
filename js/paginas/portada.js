@@ -55,8 +55,15 @@
 
 // La ciudad que ocupa el semicírculo superior determina el contenido.
 (() => {
-    const { $, $$, el, personById, makeImage } = window.LHDD;
+    const { $, $$, el, personById } = window.LHDD;
     const hero=$('.entrada'), seal=$('#cityEmblem');
+    const sections = LHDD.nearViewport(section => {
+        section.classList.add('loaded');
+        for (const image of $$('img[data-src]', section))
+            image.src = image.dataset.src;
+    });
+    sections.observe($('.elenco'));
+    sections.observe($('.mundo'));
     const cities={
         inicio: {people:[0,17,6,9]},
         celesta: {
@@ -80,7 +87,11 @@
         b.type='button';
         b.dataset.v4Person=id;
         b.setAttribute('aria-label','Abrir expediente de '+p.name);
-        const image=makeImage(p.img,'');
+        const image=el('img');
+        image.alt='';
+        image.decoding='async';
+        if (mini || $('.elenco').classList.contains('loaded')) image.src=p.img;
+        else image.dataset.src=p.img;
         image.width=p.width;
         image.height=p.height;
         b.append(image,el('b',mini?p.name.replace('Comandante ','').split(' ')[0]:p.name));
@@ -92,6 +103,8 @@
         const data=cities[city];
         const initial=city==='inicio';
         const opposite=city==='narveth'?'celesta':'narveth';
+        if (!initial)
+            $(city === 'celesta' ? '.cielo' : '.calderas').classList.add('loaded');
         hero.dataset.city=city;
         seal.dataset.side=city;
         seal.setAttribute('aria-label','Girar el emblema y descubrir '+cities[opposite].name);

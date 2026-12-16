@@ -2993,7 +2993,7 @@ body[data-mode=hollin] .market-layout .offer {
 }
 
 @media(hover:hover) and (pointer:fine) {
-    #books .physical-stage:hover .physical-volume {
+    #books .physical-stage.back-ready:hover .physical-volume {
         transform: translateY(-6px) rotateY(180deg);
     }
 }

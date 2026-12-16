@@ -42,6 +42,20 @@ window.LHDD = (() => {
         save('progress', p);
         document.dispatchEvent(new Event('progreso-cambiado'));
     }
+    // Cada lista controla su observador para poder descartar elementos al filtrar.
+    function nearViewport(loadItem, margin = 180) {
+        if (!window.IntersectionObserver)
+            return { observe: loadItem, disconnect() {} };
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                observer.unobserve(entry.target);
+                loadItem(entry.target);
+            }
+        }, { rootMargin: margin + 'px 0px' });
+        return observer;
+    }
+
     function makeImage(src, alt) {
         const im = el('img');
         im.src = src;
@@ -76,5 +90,5 @@ window.LHDD = (() => {
             p.style.animationDuration = (9 + i % 8) + 's';
             ambient.append(p);
         }
-    return { $, $$, el, btn: button, button, load, save, earn, achievements, makeImage, persons, personById, links };
+    return { $, $$, el, btn: button, button, load, save, earn, achievements, nearViewport, makeImage, persons, personById, links };
 })();

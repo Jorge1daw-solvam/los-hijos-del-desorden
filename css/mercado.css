@@ -58,7 +58,7 @@
 .mc-stepper input[type=number]{width:34px;text-align:center;border:0;padding:0;appearance:textfield;background:none;font:700 .94rem var(--lab-copy);color:#fff1df}
 .mc-stepper input::-webkit-outer-spin-button,.mc-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .mc-stepper :focus-visible{outline-offset:-3px}
-#books .physical-stage:focus-visible .physical-volume{transform:rotateY(180deg)}
+#books .physical-stage.back-ready:focus-visible .physical-volume{transform:rotateY(180deg)}
 #books .physical-book h3 a:hover,.mc-line-name:hover,.mc-card h3 a:hover,.mc-crumb a:hover{color:#ffbe7a}
 #books .mc-book-price{display:block;color:#ffcd97;font:700 1rem/1.35 var(--lab-copy);margin:auto 0 7px}
 #books .physical-book .leer-libro{margin:0}
@@ -469,6 +469,6 @@ dialog.mc-drawer{
     .mc-empty{padding-block:22px}
 }
 @media(prefers-reduced-motion:reduce){
-    #books .physical-stage:hover .physical-volume,#books .physical-stage:focus-visible .physical-volume,.mc-photo:hover .mc-flip,.mc-photo:focus-visible .mc-flip{transform:none}
+    #books .physical-stage.back-ready:hover .physical-volume,#books .physical-stage.back-ready:focus-visible .physical-volume,.mc-photo:hover .mc-flip,.mc-photo:focus-visible .mc-flip{transform:none}
     .mc-drawer[open],.mc-drawer::backdrop,.mc-track span,.mc-options{animation:none}
 }

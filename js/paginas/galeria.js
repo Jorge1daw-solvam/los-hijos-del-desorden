@@ -1,7 +1,10 @@
 // Galería, filtros y buscador.
 (() => {
     "use strict";
-    const { $, $$, el, btn, button, load, save, earn, achievements, makeImage, persons, personById, links } = window.LHDD;
+    const { $, el, btn, nearViewport, personById } = window.LHDD;
+    const thumbnails = nearViewport(image => {
+        image.src = image.dataset.src;
+    }, 120);
     if (!$("#v4-gallery-grid"))
         return;
     const openImage = window.LHDD.openImage;
@@ -23,11 +26,17 @@
             return item;
         }).filter(x => x && x.src).filter(x => x.src !== 'assets/atlas/oficial/dos-ciudades.webp').filter(x => (filter === 'Todas' || x.category === filter) && x.title.toLocaleLowerCase('es').includes(q));
         const grid = $('#v4-gallery-grid');
+        thumbnails.disconnect();
         grid.replaceChildren();
         $('#v4-gallery-count').textContent = items.length + ' obras';
         for (const item of items) {
             const b = btn('', () => openImage(item, items), 'v4-art');
-            b.append(makeImage(item.src, item.title), el('span', item.title), el('small', item.category));
+            const image = el('img');
+            image.alt = item.title;
+            image.decoding = 'async';
+            image.dataset.src = item.src;
+            thumbnails.observe(image);
+            b.append(image, el('span', item.title), el('small', item.category));
             grid.append(b);
         }
         if (!items.length)

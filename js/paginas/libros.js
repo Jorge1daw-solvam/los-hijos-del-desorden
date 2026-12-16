@@ -2,6 +2,9 @@
 (() => {
     const {el,market:{novels,link,price,money,url}}=window.LHDD;
     const shelf=document.querySelector('#books .books');
+    const fronts = LHDD.nearViewport(image => {
+        image.src = image.dataset.src;
+    });
     novels.forEach((p,i)=>{
         const article=el('article',undefined,'book physical-book');
         article.style.setProperty('--binding',['#56331d','#183839','#6d2520','#303c49'][i]);
@@ -13,7 +16,19 @@
         for(const back of [false,true]){
             const face=el('span',undefined,'physical-face physical-'+(back?'back':'front'));
             const im=el('img');
-            im.src=back?p.alternate:p.img;
+            if (back) {
+                // Evitar que el giro muestre una cara vacía en conexiones lentas.
+                const reveal = () => {
+                    if (im.hasAttribute('src')) return;
+                    im.onload = () => cover.classList.add('back-ready');
+                    im.src = p.alternate;
+                };
+                cover.addEventListener('pointerenter', reveal, {once:true});
+                cover.addEventListener('focus', reveal, {once:true});
+            } else {
+                im.dataset.src = p.img;
+                fronts.observe(im);
+            }
             im.alt=back?'Contraportada de '+p.name:p.alt;
             im.width=p.width;im.height=p.height;
             im.decoding='async';
