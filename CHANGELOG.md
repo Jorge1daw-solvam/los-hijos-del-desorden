@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## Sin publicar · Fase 3C.2
+
+- «Biblioteca» reúne en saga.html las cuatro novelas con sinopsis, fragmentos y acceso a sus fichas. La presentación de las ciudades se conserva después de la sala de lectura.
+- «Continuar lectura» indica la novela y el fragmento cuando existe un marcapáginas válido. La sala identifica la obra junto al título de la muestra.
+
 ## Sin publicar · Fase 3C.1
 
 - «Comienza a leer» lleva a la estantería de la saga desde la portada y ambas ciudades. Se conserva el acceso a la presentación y el tráiler pasa a un segundo plano.

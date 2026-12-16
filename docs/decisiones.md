@@ -39,3 +39,13 @@ Se integran en develop la accesibilidad y la navegación móvil. La fase 3C comi
 - En inicio, destacar «Leer fragmento» antes del precio. Conservar la presentación de la saga, el acceso a las ciudades y el tráiler como acción complementaria.
 
 La dirección futura incluye una biblioteca de novelas y cuentos completos, con cuentos de protagonistas e historias independientes. El lector híbrido será vertical en móvil y se inspirará en un libro abierto en pantallas amplias. También habrá una sección «Sobre el autor». La implementación de estas ideas queda fuera de 3C.1. La integración en develop y el inicio de 3C.2 requieren aprobación de Jorge.
+
+## Biblioteca editorial · 3C.2
+
+Jorge aprobó integrar 3C.1 en develop en la referencia `75c5000`. La biblioteca ocupa la misma ruta `saga.html`. La estantería y la sala de lectura preceden al recorrido por las ciudades. El menú principal dice «Biblioteca». Las fichas conservan los precios y formatos. En la biblioteca se accede a ellas por cubierta, título o «Ver detalles».
+
+El lector obtiene los nombres de las novelas de `LHDD.market.novels`. Se mantiene el marcapáginas local `lhdd2:bookmark` con los índices de libro y fragmento `{bi, pi}` desde cero. Para conservar los enlaces antiguos y el progreso, mantener el orden de las cuatro novelas y sus muestras. Los accesos para continuar solo se ofrecen con una posición válida.
+
+### Incorporación posterior de cuentos
+
+Cuando Jorge apruebe los textos completos, añadir una sección «Cuentos» junto a las novelas en la misma página. Usar el atributo existente `data-nav-label` para su acceso. Incluir cuentos de protagonistas e historias independientes, con títulos y textos aprobados. Mantener sus datos separados de los productos y de los índices de novelas. Definir los identificadores y la recuperación de lectura al disponer del material. Hasta entonces se omiten la sección, su enlace y cualquier tarjeta provisional.

@@ -1,13 +1,21 @@
 # Estado de Los Hijos del Desorden
 
-**Fase 3C.1 pendiente de aprobación** en `feat/portada-editorial`. Revisión funcional `7677f01`. Develop incorpora solo la documentación de la revisión editorial por avance rápido hasta `54423c0`. Main sigue en `b07c6f7`.
+**Fase 3C.2 pendiente de aprobación** en `feat/biblioteca-editorial`. Revisión funcional `8afd72b`. Develop incorpora la fase 3C.1 aprobada en `75c5000`. Main sigue en `b07c6f7`.
 
 La prioridad es que lectores de 12 a 18 años descubran y lean historias. Hay 15 páginas HTML con estilos en css/, datos en datos/, lógica en js/ y recursos en assets/. El [mapa](arquitectura.md) explica el recorrido desde el emblema a ciudades, personajes, atlas, cuatro libros y muestras. También hay juegos, tienda de prueba y perfil local.
 
-- **Hecho.** «Comienza a leer» abre la estantería de la saga desde inicio, Celesta y Nárveth. La acción secundaria permite explorar la saga o entrar en la ciudad. En las tarjetas de inicio se puede leer antes de consultar el precio.
+- **Hecho.** La biblioteca en `saga.html` presenta las cuatro novelas y sus muestras. «Continuar lectura» muestra la novela y el fragmento guardados. Las ciudades y las novedades siguen disponibles después del lector.
 - **Aprobado.** Conservar tecnología, canon e identidad. Alcance y límites en [decisiones](decisiones.md).
 - **Abierto.** Falta validar con lectores de pantalla y dispositivos físicos. Galería carga 8,02 MB en escritorio. No se identificó un catálogo específico de cuentos.
-- **Siguiente paso.** Esperar la aprobación de Jorge para integrar en develop y comenzar 3C.2. Quedan pendientes las pruebas con lectores nuevos y la selección de cuentos.
+- **Siguiente paso.** Esperar la aprobación de Jorge para integrar 3C.2 en develop y comenzar 3C.3. Pendientes las pruebas con lectores nuevos y la selección de cuentos.
+
+## Validación de 3C.2
+
+Chromium local a 320 × 568, 390 × 844, 768 × 1024 y 1366 × 800. Capturas comparables de la entrada y de la estantería antes y después.
+
+- Se verificaron los doce recorridos desde las tres vistas de inicio, el menú, las cuatro sinopsis, el enlace comercial de cada obra, las ciudades y los fondos. Se comprobó la carga diferida de cubiertas y contracubiertas, el giro con ratón y teclado a 320 y 1366 px y el movimiento reducido en los cuatro tamaños.
+- Se contrastaron los ocho fragmentos y sus encabezados con los datos originales. Pasaron las pruebas de historial, enlaces con parámetros y anclas, modo nocturno, guardado y recuperación. Sin acceso para continuar con datos ausentes, JSON ilegible o posiciones inválidas. Se simuló almacenamiento bloqueado a 320 y 1366 px.
+- Se comprobaron las tarjetas de inicio y el carrito, incluidos cantidades, envío, totales, persistencia y eliminación. Sin pedidos ni errores JavaScript o HTTP observados en los recorridos finales. Las pruebas móviles son emuladas.
 
 ## Validación de 3C.1
 
