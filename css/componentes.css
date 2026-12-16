@@ -270,7 +270,8 @@
     box-shadow: 0 15px 45px #0006;
 }
 
-.v2-paper h3 {
+.v2-paper h3,
+.v2-paper p {
     color: inherit;
 }
 
