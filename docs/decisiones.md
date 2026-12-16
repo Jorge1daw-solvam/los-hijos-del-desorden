@@ -27,3 +27,7 @@ Jorge aprobó integrar las correcciones 1A y 1B en develop y comenzar la optimiz
 ## Fase 3
 
 Jorge aprobó la integración de la fase 2 y continuar con la revisión de accesibilidad, navegación y experiencia de lectura.
+
+## Integración de 3A y 3B
+
+Se integran en develop la accesibilidad y la navegación móvil. La fase 3C comienza con una revisión editorial y visual. El diseño y la selección de cuentos quedan pendientes de acuerdo con Jorge.
