@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## Sin publicar · Fase 3C.1
+
+- «Comienza a leer» lleva a la estantería de la saga desde la portada y ambas ciudades. Se conserva el acceso a la presentación y el tráiler pasa a un segundo plano.
+- Las tarjetas de inicio destacan «Leer fragmento» antes del precio. Se mantienen los enlaces a las fichas y el orden original en la página de la saga.
+
 ## Sin publicar · Fase 3B
 
 - El menú móvil se ajusta a la altura disponible y se cierra al cambiar de diseño. Se amplían las zonas táctiles de navegación, expedientes y carrito.

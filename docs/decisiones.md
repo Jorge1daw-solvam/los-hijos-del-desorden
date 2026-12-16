@@ -31,3 +31,11 @@ Jorge aprobó la integración de la fase 2 y continuar con la revisión de acces
 ## Integración de 3A y 3B
 
 Se integran en develop la accesibilidad y la navegación móvil. La fase 3C comienza con una revisión editorial y visual. El diseño y la selección de cuentos quedan pendientes de acuerdo con Jorge.
+
+## Dirección editorial aprobada por Jorge · 3C.1
+
+- La literatura juvenil ocupa el primer plano. Ciudades, personajes, juegos y tienda complementan la lectura. Conservar una composición steampunk limpia, sin añadir controles innecesarios.
+- Combinar la portada inmersiva y el acceso directo a la biblioteca. Mantener el emblema interactivo y las vistas neutral, Celesta y Nárveth. En las tres, «Comienza a leer» lleva provisionalmente a `saga.html#books` para elegir novela. Esta decisión sustituye la propuesta de abrir directamente el primer fragmento.
+- En inicio, destacar «Leer fragmento» antes del precio. Conservar la presentación de la saga, el acceso a las ciudades y el tráiler como acción complementaria.
+
+La dirección futura incluye una biblioteca de novelas y cuentos completos, con cuentos de protagonistas e historias independientes. El lector híbrido será vertical en móvil y se inspirará en un libro abierto en pantallas amplias. También habrá una sección «Sobre el autor». La implementación de estas ideas queda fuera de 3C.1. La integración en develop y el inicio de 3C.2 requieren aprobación de Jorge.
