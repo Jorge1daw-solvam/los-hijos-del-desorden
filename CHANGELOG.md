@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## Sin publicar · Fase 1A
+
+- Los párrafos del lector heredan el color definido para cada modo. El contraste diurno pasó de 1,34:1 a 10,90:1 y el nocturno de 9,44:1 a 12,66:1 en Chromium.
+
 ## Sin publicar · Fase 0
 
 - Se añadieron el [estado de continuidad](docs/estado.md), el registro de decisiones y la [auditoría inicial](docs/auditoria.md).
