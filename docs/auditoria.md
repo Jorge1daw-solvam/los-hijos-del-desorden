@@ -78,3 +78,17 @@ En Chromium, con movimiento reducido y ventanas de 360 × 800 y 1366 × 800, se 
 - En juegos, iniciar la prueba y usar Tab y Enter para elegir la primera respuesta tres veces. Se enfoca cada pregunta y después el resultado de Celesta. Otro Tab alcanza «Explorar mi ciudad».
 
 Sin excepciones JavaScript ni errores HTTP observados en estos recorridos. Se repitieron las comprobaciones funcionales de imágenes de la fase 2. Se comprobó el ancho del documento a 320, 390, 768, 981 y 1024 px sin detectar desbordamiento horizontal inicial. Esta revisión no certifica el cumplimiento de WCAG. Quedan por validar el anuncio real con lector de pantalla, los dispositivos físicos y los demás recorridos de juego.
+
+## Fase 3B · Navegación móvil
+
+En perfil a 568 × 320, el menú arrancaba a 116 px y ocupaba otros 250 px. Su borde inferior sobrepasaba la pantalla en 46 px. Ahora comienza bajo la barra a 70 px y termina a 320 px. Antes también reaparecía abierto al pasar de móvil a escritorio y volver. El cambio de diseño a 980 px limpia el estado del menú. El atlas ampliado en esa misma ventana tenía 92 px de desplazamiento vertical adicional en el diálogo. Tras el ajuste, solo el plano necesita desplazamiento.
+
+### Comprobaciones en Chromium
+
+- Abrir y cerrar el menú táctil en las 15 páginas a 320 × 568, 568 × 320 y 844 × 390. En las 45 combinaciones el menú quedó dentro de la altura disponible y el documento no desbordó horizontalmente.
+- Con emulación táctil y movimiento reducido, alternar 320 × 568, 390 × 844 y 768 × 1024 con sus respectivas orientaciones horizontales. Partir de perfil, desplegar Universo y entrar en Atlas. Al cruzar a escritorio y volver, el menú se mantuvo cerrado hasta abrirlo de nuevo.
+- Ampliar el mapa, alcanzar el 125 %, girar, alternar la leyenda, ajustar, tocar un punto y cerrar. En personajes, abrir el primer expediente, seleccionar Vestuario, girar y comprobar la selección antes de pasar a Relaciones y cerrar.
+- Añadir La Revuelta de los Nadie en tapa blanda, subir a dos unidades, comprobar 43,75 € con envío, girar y eliminar. Se verificó la cesta vacía en el almacenamiento local y el acceso a pedidos desde el menú personal. Sin confirmar pedidos.
+- Se repitieron los recorridos de teclado de 3A a 360 y 1366 px y la comprobación de ancho a 320, 390, 768, 981 y 1024 px. Sin errores HTTP ni excepciones JS observados en los recorridos táctiles principales.
+
+Los controles de zoom y cantidad tienen objetivos de 44 × 44 px. Los iconos de cabecera conservan alturas de 44 px y anchos de 38 a 44 px según el espacio. Los puntos cartográficos tienen un mínimo de 26 px para respetar la separación del mapa. La emulación no sustituye pruebas en dispositivos físicos, con las barras móviles de Safari ni con lectores de pantalla.

@@ -1,6 +1,6 @@
 # Plan propuesto para revisión
 
-Fases 0, 1A, 1B, 2 y 3A completadas. Los siguientes pasos requieren aprobación. La dificultad es relativa al código existente. Los [hallazgos](auditoria.md) justifican el orden.
+Fases 0, 1A, 1B, 2, 3A y 3B completadas. Los siguientes pasos requieren aprobación. La dificultad es relativa al código existente. Los [hallazgos](auditoria.md) justifican el orden.
 
 | Fase y prioridad | Tarea y criterio de aceptación | Impacto | Dificultad | Archivos principales |
 |---|---|---|---|---|
@@ -8,9 +8,9 @@ Fases 0, 1A, 1B, 2 y 3A completadas. Los siguientes pasos requieren aprobación.
 | 1B · Completada | Sincronizar pestañas, enlace de fragmento, historial y recuperación. Probar I → II → enlace I, recarga y Atrás. Actualizar avisos y estado accesible del modo nocturno. | Alto, evita abrir otro volumen | Media | js/paginas/lector.js, saga.html |
 | 2 · Completada | Medir las solicitudes iniciales y diferir recursos fuera de vista. Repetir la medición en frío y conservar giro, fondos y portada visibles. | Alto en conexiones móviles | Media | index.html, css/inicio.css, js/paginas/libros.js, js/paginas/galeria.js, js/paginas/fondos-saga.js |
 | 3A · Completada | Revisar encabezados, foco, teclado y movimiento reducido. Verificar un título principal claro por página y retorno del foco al cerrar fichas. | Alto para navegación asistida | Media | HTML de las páginas afectadas, js/comun/visor-imagenes.js, js/personajes/expedientes.js, js/juegos/juegos-originales.js |
-| 3B · Media | Revisar navegación móvil, cambio de orientación, zonas táctiles y uso del menú en pantallas bajas. | Alto para uso móvil | Media | js/comun/navegacion.js, css/personalizacion.css |
+| 3B · Completada | Revisar navegación móvil, cambio de orientación, zonas táctiles y uso del menú en pantallas bajas. | Alto para uso móvil | Media | js/comun/navegacion.js, css/personalizacion.css, css/atlas.css, css/personajes-archivo.css, css/mercado.css |
 | 3C · Media | Probar el acceso a un fragmento desde inicio con lectores nuevos. Acordar qué cuentos ofrecer. Aclarar el carácter de prueba antes del trámite y comprobar que jugar o registrarse sea opcional. | Alto para el objetivo editorial | Baja para evaluación | index.html, saga.html, datos/lecturas.js, tienda.html, js/comun/carrito.js |
 | 4 · Media | Probar guardado bloqueado y favoritos tras cambios de título. Diseñar compatibilidad con los datos anteriores si se adoptan identificadores estables. | Medio, protege progreso local | Media | js/comun/favoritos.js, js/comun/mercado.js, js/paginas/perfil.js |
 | 4 · Baja | Comparar expedientes y ramas sin uso antes de simplificar. Revisar atlas y minijuegos existentes sin ampliar mecánicas. | Medio para mantenimiento | Media | js/personajes/, js/paginas/archivo-local.js, js/paginas/atlas.js, js/juegos/ |
 
-Siguiente propuesta pendiente de aprobación de Jorge, fase 3B. Revisar cada cambio por separado antes de integrar.
+Siguiente propuesta pendiente de aprobación de Jorge, fase 3C. Revisar cada cambio por separado antes de integrar.

@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## Sin publicar · Fase 3B
+
+- El menú móvil se ajusta a la altura disponible y se cierra al cambiar de diseño. Se amplían las zonas táctiles de navegación, expedientes y carrito.
+- El atlas ampliado mantiene los controles a la vista mientras se desplaza el plano.
+
 ## Sin publicar · Fase 3A
 
 - Las 15 páginas tienen un encabezado principal accesible. La selección de ciudad conserva el título de la saga.
