@@ -1,51 +1,101 @@
 // Sala de lectura y marcapáginas.
 (() => {
     "use strict";
-    const { $, $$, el, btn, button, load, save, earn, achievements, makeImage, persons, personById, links } = window.LHDD;
-    if (!$("#reader-page"))
+    const { $, $$, el, button, load, save, earn } = window.LHDD;
+    const page = $('#reader-page');
+    if (!page)
         return;
+
     const samples = window.LHDD_LECTURAS;
-    const requested = Number(new URLSearchParams(location.search).get("libro"))-1;
-    let bi = samples[requested] ? requested : 0, pi = 0;
-    function read() {
-        const p = $('#reader-page');
-        p.replaceChildren(el('div', `Volumen ${bi + 1} · Fragmento de muestra · ${pi + 1}/2`, 'v2-compact'), el('h3', samples[bi][0]), el('p', samples[bi][pi + 1]));
+    const status = $('#reader-status');
+    const night = $('#reader-night');
+    let bi, pi;
+
+    function render(book, part) {
+        bi = book;
+        pi = part;
+        const sample = samples[bi];
+        const total = sample.length - 1;
+        status.textContent = '';
+        page.replaceChildren(
+            el('div', `Volumen ${bi + 1} · Fragmento de muestra · ${pi + 1}/${total}`, 'v2-compact'),
+            el('h3', sample[0]),
+            el('p', sample[pi + 1])
+        );
         $$('button', $('#reader-tabs')).forEach((b, i) => b.setAttribute('aria-pressed', String(i === bi)));
         $('#reader-prev').disabled = pi === 0;
-        $('#reader-next').disabled = pi === 1;
+        $('#reader-next').disabled = pi === total - 1;
     }
+
+    // Los enlaces originales sin «fragmento» abren la primera página.
+    function readerUrl(book, part) {
+        const url = new URL(location.href);
+        url.searchParams.set('libro', book + 1);
+        if (part === 0)
+            url.searchParams.delete('fragmento');
+        else
+            url.searchParams.set('fragmento', part + 1);
+        return url;
+    }
+
+    function validPosition(book, part) {
+        return Number.isInteger(book) && book >= 0 && book < samples.length &&
+            Number.isInteger(part) && part >= 0 && part < samples[book].length - 1;
+    }
+
+    function restore() {
+        const params = new URLSearchParams(location.search);
+        const requested = Number(params.get('libro')) - 1;
+        const book = validPosition(requested, 0) ? requested : 0;
+        const part = Number(params.get('fragmento')) - 1;
+        const validPart = validPosition(requested, part);
+        render(book, validPart ? part : 0);
+        if (params.has('libro') || params.has('fragmento')) {
+            const url = readerUrl(bi, pi);
+            if (url.href !== location.href)
+                history.replaceState(history.state, '', url);
+        }
+    }
+
+    function navigate(book, part) {
+        const url = readerUrl(book, part);
+        url.hash = 'v2-reader';
+        if (url.href !== location.href)
+            history.pushState(null, '', url);
+        render(book, part);
+    }
+
     samples.forEach((_, i) => $('#reader-tabs').append(button('Libro ' + ['I', 'II', 'III', 'IV'][i], () => {
-        bi = i;
-        pi = 0;
-        read();
+        navigate(i, 0);
         earn('reader');
     })));
-    $('#reader-prev').onclick = () => {
-        pi = 0;
-        read();
-    };
+    $('#reader-prev').onclick = () => navigate(bi, pi - 1);
     $('#reader-next').onclick = () => {
-        pi = 1;
-        read();
+        navigate(bi, pi + 1);
         earn('reader');
     };
     $('#reader-save').onclick = () => {
-        $('#reader-status').textContent = save('bookmark', { bi, pi }) ? 'Marcapáginas guardado.' : 'No se pudo guardar.';
-        earn('reader');
+        const saved = save('bookmark', { bi, pi });
+        status.textContent = saved ? 'Marcapáginas guardado.' : 'No se pudo guardar el marcapáginas.';
+        if (saved)
+            earn('reader');
     };
     $('#reader-resume').onclick = () => {
-        let b = load('bookmark', null);
-        if (b && samples[b.bi] && [0, 1].includes(b.pi)) {
-            bi = b.bi;
-            pi = b.pi;
-            read();
-            $('#reader-status').textContent = 'Lectura recuperada.';
+        const b = load('bookmark', null);
+        if (!b) {
+            status.textContent = 'Todavía no hay marcapáginas disponible.';
+            return;
         }
-        else
-            $('#reader-status').textContent = 'Todavía no hay marcapáginas.';
+        if (!validPosition(b.bi, b.pi)) {
+            status.textContent = 'El marcapáginas no es válido.';
+            return;
+        }
+        navigate(b.bi, b.pi);
+        status.textContent = 'Lectura recuperada.';
     };
-    $('#reader-night').onclick = () => {
-        $('#reader-page').classList.toggle('night');
+    night.onclick = () => {
+        night.setAttribute('aria-pressed', String(page.classList.toggle('night')));
     };
-    read();
+    window.addEventListener('popstate', restore);
+    restore();
 })();
