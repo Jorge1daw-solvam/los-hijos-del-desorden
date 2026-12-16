@@ -113,11 +113,13 @@
         $('.presentacion').hidden=!initial;
         $('.seleccion').hidden=initial;
         const archive='personajes.html'+(initial?'':'?ciudad='+city);
+        $('#explorar').href=initial?'saga.html':city+'.html';
+        $('#explorar').textContent=initial?'Explorar la saga':'Entrar en '+data.name;
+        $('#ed-trailer-open').hidden=!initial;
+        $('#ver-archivo').hidden=initial;
         if (!initial) {
             $('#nombre-ciudad').textContent=data.name;
             $('#retrato-ciudad').textContent=data.text;
-            $('#entrar-ciudad').href=city+'.html';
-            $('#entrar-ciudad').textContent='Entrar en '+data.name;
             $('#ver-archivo').href=archive;
             $('.grupo-local').replaceChildren(...data.people.slice(0,3).map(id=>portrait(id,true)));
         }

@@ -2,6 +2,7 @@
 (() => {
     const {el,market:{novels,link,price,money,url}}=window.LHDD;
     const shelf=document.querySelector('#books .books');
+    const isHome=shelf.closest('.biblioteca') !== null;
     const fronts = LHDD.nearViewport(image => {
         image.src = image.dataset.src;
     });
@@ -47,7 +48,9 @@
         const preview=link('saga.html?libro='+p.number+'#v2-reader','Leer fragmento','leer-libro');
         preview.setAttribute('aria-label','Leer fragmento de '+p.name);
         const cost=link(url(p),'Desde '+money(price(p)),'mc-book-price');
-        article.append(cover,title,desc,cost,preview);
+        article.append(cover,title,desc);
+        if (isHome) article.append(preview,cost);
+        else article.append(cost,preview);
         shelf.append(article);
     });
 })();
