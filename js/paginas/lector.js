@@ -7,6 +7,9 @@
         return;
 
     const samples = window.LHDD_LECTURAS;
+    const { novels } = window.LHDD.market;
+    const shortcut = $('#retomar');
+    const resume = $('#reader-resume');
     const status = $('#reader-status');
     const night = $('#reader-night');
     let bi, pi;
@@ -18,7 +21,7 @@
         const total = sample.length - 1;
         status.textContent = '';
         page.replaceChildren(
-            el('div', `Volumen ${bi + 1} · Fragmento de muestra · ${pi + 1}/${total}`, 'v2-compact'),
+            el('div', `${novels[bi].name} · Fragmento ${pi + 1}/${total}`, 'v2-compact'),
             el('h3', sample[0]),
             el('p', sample[pi + 1])
         );
@@ -77,10 +80,20 @@
     $('#reader-save').onclick = () => {
         const saved = save('bookmark', { bi, pi });
         status.textContent = saved ? 'Marcapáginas guardado.' : 'No se pudo guardar el marcapáginas.';
-        if (saved)
+        if (saved) {
+            updateBookmark();
             earn('reader');
+        }
     };
-    $('#reader-resume').onclick = () => {
+    function updateBookmark() {
+        const b = load('bookmark', null);
+        const valid = validPosition(b?.bi, b?.pi);
+        shortcut.hidden = resume.hidden = !valid;
+        if (valid)
+            $('span', shortcut).textContent = `${novels[b.bi].name} · Fragmento ${b.pi + 1}`;
+    }
+
+    shortcut.onclick = resume.onclick = event => {
         const b = load('bookmark', null);
         if (!b) {
             status.textContent = 'Todavía no hay marcapáginas disponible.';
@@ -91,11 +104,18 @@
             return;
         }
         navigate(b.bi, b.pi);
+        if (event.currentTarget === shortcut) {
+            page.focus({preventScroll:true});
+            page.scrollIntoView({block:'start'});
+        }
         status.textContent = 'Lectura recuperada.';
     };
     night.onclick = () => {
         night.setAttribute('aria-pressed', String(page.classList.toggle('night')));
     };
+    window.addEventListener('storage', updateBookmark);
+    window.addEventListener('pageshow', updateBookmark);
+    updateBookmark();
     window.addEventListener('popstate', restore);
     restore();
 })();

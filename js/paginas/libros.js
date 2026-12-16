@@ -2,7 +2,7 @@
 (() => {
     const {el,market:{novels,link,price,money,url}}=window.LHDD;
     const shelf=document.querySelector('#books .books');
-    const isHome=shelf.closest('.biblioteca') !== null;
+    const isHome=document.body.dataset.page==='inicio';
     const fronts = LHDD.nearViewport(image => {
         image.src = image.dataset.src;
     });
@@ -47,10 +47,15 @@
         cover.setAttribute('aria-describedby',desc.id);
         const preview=link('saga.html?libro='+p.number+'#v2-reader','Leer fragmento','leer-libro');
         preview.setAttribute('aria-label','Leer fragmento de '+p.name);
-        const cost=link(url(p),'Desde '+money(price(p)),'mc-book-price');
-        article.append(cover,title,desc);
-        if (isHome) article.append(preview,cost);
-        else article.append(cost,preview);
+        if (isHome) {
+            const cost=link(url(p),'Desde '+money(price(p)),'mc-book-price');
+            article.append(cover,title,desc,preview,cost);
+        } else {
+            const number=el('span','Libro '+p.roman,'numero-libro');
+            const details=link(url(p),'Ver detalles','detalle-libro');
+            details.setAttribute('aria-label','Ver detalles de '+p.name);
+            article.append(cover,number,title,desc,preview,details);
+        }
         shelf.append(article);
     });
 })();

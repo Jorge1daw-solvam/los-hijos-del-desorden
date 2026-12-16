@@ -1,0 +1,93 @@
+/* Estantería editorial de saga.html */
+#books {
+    padding: clamp(20px, 2vw, 36px) 0;
+    background: radial-gradient(ellipse at 50% 20%, #392418, #180f0c 64%, #100c09);
+}
+#books .shell {width:min(94%, 1280px)}
+.cabecera-lectura {text-align:center; margin-bottom:clamp(16px, 1.4vw, 26px)}
+.cabecera-lectura h1 {
+    margin:0;
+    font:700 clamp(2.8rem, 4.5vw, 5rem)/1 var(--lab-type);
+    color:#ffdfaf;
+}
+.cabecera-lectura p {
+    margin:10px auto 0;
+    font:italic 500 clamp(1.3rem, 2vw, 1.8rem)/1.2 var(--lab-type);
+    color:#fff1d7;
+    text-wrap:balance;
+}
+.cabecera-lectura:after {
+    content:"";
+    display:block;
+    width:min(80%, 420px);
+    height:26px;
+    margin:8px auto 0;
+    background:url(../assets/identidad/brujula.svg) center/26px no-repeat,
+        linear-gradient(90deg, transparent, #bd804b 44%, transparent 44% 56%, #bd804b 56%, transparent) center/100% 1px no-repeat;
+}
+#retomar {
+    margin:18px auto 0;
+    background:#20140f;
+    color:#ffcc90;
+    border:1px solid #c08959;
+    padding:10px 18px;
+    font:700 1rem/1.5 var(--lab-copy);
+    cursor:pointer;
+}
+#retomar span {display:block; font-size:.94rem; font-weight:400; color:#f7e7d0}
+#retomar[hidden], #reader-resume[hidden] {display:none}
+#reader-page {scroll-margin-top:135px}
+#books .books {padding:0; width:100%}
+#books .physical-stage {width:min(82%, 164px)}
+.numero-libro {
+    margin-top:16px;
+    font:600 .8rem/1.4 var(--lab-copy);
+    color:#f8b57d;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+}
+#books .physical-book h3 {margin:6px auto 12px; text-wrap:balance}
+#books .resumen-libro {
+    position:static; clip-path:none; width:auto; height:auto; overflow:visible;
+    font-size:.96rem; color:#e7d7c6; text-wrap:pretty;
+}
+#books .leer-libro, .detalle-libro {
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:44px;
+    font:600 .95rem var(--lab-copy);
+}
+#books .physical-book .leer-libro {
+    margin-top:auto;
+    padding:0 22px;
+    background:linear-gradient(#ffdaa1, #df9959);
+    color:#23140e;
+    border:1px solid #ffdb9c;
+    box-shadow:inset 0 0 0 2px #392112;
+}
+.detalle-libro {color:#ebc39b; font-size:.9rem}
+.detalle-libro:hover, #retomar:hover {text-decoration:underline; text-underline-offset:4px}
+#books .leer-libro:hover {filter:brightness(1.12)}
+#ciudades h2 {font-size:clamp(2.5rem,5vw,5rem); line-height:1; margin:16px 0}
+#ciudades h2 em {color:#ffcb8e}
+@media (max-width:600px) {
+    #books .shell {width:90%}
+    #books .books {grid-template-columns:1fr; gap:24px}
+    #books .physical-book {
+        display:grid;
+        grid-template-columns:36% 1fr;
+        grid-template-rows:auto auto 1fr auto;
+        gap:6px 14px;
+        text-align:left;
+        align-items:start;
+    }
+    #books .physical-book + .physical-book {border-top:1px solid #845732; padding-top:24px!important}
+    #books .physical-stage {width:100%; grid-row:1/4; grid-column:1}
+    .numero-libro, #books .physical-book h3, #books .resumen-libro {margin:0; max-width:none}
+    #books .resumen-libro {font-size:.92rem; line-height:1.45}
+    #books .physical-book .leer-libro {grid-row:4; grid-column:1/3; justify-self:start; margin-top:10px}
+    .detalle-libro {grid-row:4; grid-column:2; justify-self:end; align-self:end}
+}
+@media (max-width:360px) {
+    .subsecciones {padding-inline:4px; column-gap:10px}
+    #books .physical-book .leer-libro {padding-inline:14px}
+}

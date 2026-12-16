@@ -29,7 +29,7 @@
           <button type="button" id="abrir-menu" aria-label="Menú principal" aria-controls="menu" aria-expanded="false">${icon.menu}</button>
           <nav id="menu" aria-label="Navegación principal">
             ${link('inicio','Inicio')}
-            ${link('saga','La saga')}
+            ${link('saga','Biblioteca')}
             ${link('ciudades','Ciudades')}
             ${link('personajes','Personajes')}
             <details class="desplegar" id="universos">

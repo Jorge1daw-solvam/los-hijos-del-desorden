@@ -67,6 +67,6 @@
     new MutationObserver(restart).observe(document.querySelector('#view-neutral'), { attributes: true, attributeFilter: ['class'] });
     document.addEventListener('visibilitychange', restart);
     document.addEventListener('v4route', restart);
-    show(0);
+    LHDD.nearViewport(() => show(0)).observe(hero);
     restart();
 })();
