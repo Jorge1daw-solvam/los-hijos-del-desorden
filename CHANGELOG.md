@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## Sin publicar · Fase 1B
+
+- El enlace y el historial siguen el libro y el fragmento visibles, incluso al recuperar un marcapáginas. Se mantienen los enlaces anteriores.
+- Se limpian avisos al cambiar de lectura, se validan posiciones guardadas y el botón nocturno expone su estado.
+
 ## Sin publicar · Fase 1A
 
 - Los párrafos del lector heredan el color definido para cada modo. El contraste diurno pasó de 1,34:1 a 10,90:1 y el nocturno de 9,44:1 a 12,66:1 en Chromium.

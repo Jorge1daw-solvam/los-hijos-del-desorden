@@ -22,3 +22,9 @@ El recuento en Git coincide con el inventario e incluye 121 archivos en assets/.
 - Estantería → `js/paginas/libros.js` enlaza fichas por producto y muestras por número de libro. `js/paginas/lector.js` toma los fragmentos de `datos/lecturas.js`.
 - Catálogo → `datos/productos.js` alimenta mercado, tienda, detalle y carrito. El perfil reúne pasaporte, logros, favoritos y pedidos de prueba.
 - Almacenamiento por origen → `lhdd2:` para marcapáginas, ciudadano y progreso, `favorito:` por nombre, `lhdd-cart` para la cesta y `lhdd-v4-effects` para efectos de ciudad. Cambiar navegador, puerto o dominio puede dar la impresión de pérdida de datos.
+
+## Lector desde la fase 1B
+
+En `saga.html?libro=2&fragmento=2#v2-reader` ambos índices empiezan en 1. Omitir fragmento abre el primero. Las pestañas, los controles de página y la recuperación actualizan el historial. Al volver con Atrás o Adelante se reconstruye la vista desde la URL sin añadir entradas. Se conserva `lhdd2:bookmark` con índices bi y pi desde cero.
+
+Para repetir la prueba principal, abrir el enlace del I, seleccionar II, avanzar y guardar. Pulsar «Leer fragmento» del I en la estantería. Debe verse I (1/2), Atrás debe recuperar II (2/2) y Adelante debe mostrar I (1/2). Continuar lectura y recargar deben mantener II (2/2).

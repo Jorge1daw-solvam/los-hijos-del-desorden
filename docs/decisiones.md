@@ -8,7 +8,11 @@
 
 ## Fase 1A aprobada por Jorge
 
-Corregir el contraste de los fragmentos en ambos modos y comprobar los cuatro libros en móvil y escritorio. La navegación del lector queda para la fase 1B.
+Corregir el contraste de los fragmentos en ambos modos y comprobar los cuatro libros en móvil y escritorio.
+
+## Fase 1B aprobada por Jorge
+
+Sincronizar el lector con los enlaces y el historial, revisar los marcapáginas y mejorar avisos y accesibilidad del modo nocturno.
 
 ## Organización propuesta
 
