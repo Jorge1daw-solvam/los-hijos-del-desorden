@@ -62,3 +62,19 @@ performance.getEntriesByType('resource').reduce((total, entry) => total + entry.
 La primera fila de portadas está más cerca del borde inferior en la vista estrecha de Saga. Por ello se descargan dos portadas antes que en escritorio. La galería de escritorio muestra diez imágenes inicialmente y aún consume 8 MB. Los recursos se solicitan al explorar el resto de la página. Este ensayo no mide tiempos reales en una red móvil ni el consumo total de una sesión. Una primera interacción puede esperar a la red.
 
 En ambas ventanas se comprobaron selección de ciudades con teclado, retratos, enlaces ilustrados, cuatro fondos manuales, carga de contraportadas por foco o puntero, sección de novedades y galería (98 entradas, primera y última imagen, filtro, búsqueda y visor). Sin errores HTTP ni excepciones observadas en esos recorridos. En escritorio se verificaron también el avance automático, la rotación del libro, la preferencia de movimiento reducido y el funcionamiento de Saga sin IntersectionObserver. Pasaron las pruebas del lector y sus 32 comprobaciones de contraste. Los 41 scripts pasaron node --check.
+
+## Fase 3A · Accesibilidad con teclado
+
+Se corrigieron los ocho encabezados ausentes de la auditoría inicial. En seis páginas se promovió el título visible. En juegos y perfil se añadió un título para tecnologías de asistencia que agrupa varias secciones sin repetir el rótulo en pantalla. El inicio conserva el nombre de la saga en el árbol de accesibilidad al seleccionar una ciudad.
+
+### Pruebas que se pueden repetir
+
+En Chromium, con movimiento reducido y ventanas de 360 × 800 y 1366 × 800, se comprobaron los siguientes recorridos.
+
+- Abrir cada uno de los 15 HTML. Hay un único encabezado de nivel 1 accesible. El primer Tab llega a «Saltar al contenido» y Enter enfoca el elemento main.
+- Desplegar Universo con Enter. Tab alcanza su primer enlace. Escape devuelve el foco al resumen y, en móvil, otro Escape cierra el menú principal y enfoca su botón.
+- Abrir con Enter el tráiler, carrito, atlas ampliado, archivo de Nárveth, expediente de facciones, expediente de personajes y visor de galería. Comprobar el nombre del diálogo y el foco interior. Escape devuelve el foco al control de origen. En personajes, ampliar la imagen y cerrar primero el visor devuelve el foco a «Ampliar imagen».
+- En la galería activar «Siguiente» con Enter y pulsar flecha derecha. Se llega a la tercera obra de 98 sin perder el foco del botón. En el expediente de facciones, abrir un personaje relacionado y comprobar que el foco vuelve al botón de cierre del nuevo expediente.
+- En juegos, iniciar la prueba y usar Tab y Enter para elegir la primera respuesta tres veces. Se enfoca cada pregunta y después el resultado de Celesta. Otro Tab alcanza «Explorar mi ciudad».
+
+Sin excepciones JavaScript ni errores HTTP observados en estos recorridos. Se repitieron las comprobaciones funcionales de imágenes de la fase 2. Se comprobó el ancho del documento a 320, 390, 768, 981 y 1024 px sin detectar desbordamiento horizontal inicial. Esta revisión no certifica el cumplimiento de WCAG. Quedan por validar el anuncio real con lector de pantalla, los dispositivos físicos y los demás recorridos de juego.

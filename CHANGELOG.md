@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Sin publicar · Fase 3A
+
+- Las 15 páginas tienen un encabezado principal accesible. La selección de ciudad conserva el título de la saga.
+- El visor mantiene el foco al cambiar de obra y comunica el estado de ampliación. Los expedientes y documentos locales identifican el contenido abierto.
+- El cuestionario de afinidad dirige el foco a cada pregunta y al resultado, y respeta la preferencia de movimiento reducido.
+
 ## Sin publicar · Fase 2
 
 - Inicio, saga y galería aplazan las imágenes fuera de vista. El giro de libros espera a la contraportada y los fondos automáticos se pausan fuera de pantalla. Se mantienen los archivos originales.
