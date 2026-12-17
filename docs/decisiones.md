@@ -49,3 +49,14 @@ El lector obtiene los nombres de las novelas de `LHDD.market.novels`. Se mantien
 ### Incorporación posterior de cuentos
 
 Cuando Jorge apruebe los textos completos, añadir una sección «Cuentos» junto a las novelas en la misma página. Usar el atributo existente `data-nav-label` para su acceso. Incluir cuentos de protagonistas e historias independientes, con títulos y textos aprobados. Mantener sus datos separados de los productos y de los índices de novelas. Definir los identificadores y la recuperación de lectura al disponer del material. Hasta entonces se omiten la sección, su enlace y cualquier tarjeta provisional.
+
+## Lector híbrido · 3C.3
+
+Jorge aprobó la integración de 3C.2 y el desarrollo de 3C.3. Se mantiene una sola muestra en el DOM. Desde 960 px la cubierta de catálogo y el título ocupan la izquierda y el texto fluye a la derecha. En móvil se omite la cubierta. El modo sin distracciones usa CSS y se puede abandonar con Escape o el botón de salida.
+
+### Persistencia local
+
+- `lhdd2:bookmark` conserva la marca manual y `lhdd2:reading` el último avance. Ambas admiten `{version:2, work:16, bi:0, pi:0, block:0}`. Se resuelve la novela por ID de catálogo. Los índices empiezan en cero. Se conserva bi para versiones anteriores. Cada fragmento se identifica por su ordinal pi dentro de la obra y block indica el párrafo o ilustración. Mantener el orden de las muestras. La marca antigua `{bi, pi}` abre el primer bloque.
+- «Continuar lectura» usa el avance válido o, en su ausencia, la marca manual. Guardar a mano actualiza ambos. Elegir una muestra, navegar entre fragmentos o recuperar una posición actualiza solo el avance. El desplazamiento con rueda, gesto táctil o teclas registra el bloque central tras 350 ms de pausa. Se completa el guardado pendiente al ocultar o abandonar la página. Cargar una URL por sí solo conserva los datos.
+- `lhdd2:reader` guarda dark (booleano) y size (índice de 0 a 5, de 1 a 2 rem). La vista sin distracciones es temporal. Se descartan posiciones ilegibles o inválidas. Los fallos de escritura se indican en la sala.
+- El renderizador acepta una cadena o una lista de párrafos e imágenes con src, alt, width y height. Para cuentos aprobados, usar identificadores propios de obra y sección independientes del catálogo y reutilizar el renderizado por bloques. El punto de retorno tiene precisión de bloque, no de palabra.

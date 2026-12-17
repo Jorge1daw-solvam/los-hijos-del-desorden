@@ -1,6 +1,11 @@
 # Historial de cambios
 
-## Sin publicar · Fase 3C.2
+## Sin publicar · Fase 3C.3
+
+- Libro abierto desde 960 px y lectura vertical en pantallas estrechas. Seis tamaños de letra, modo nocturno y lectura sin distracciones con salida por botón o Escape.
+- «Continuar lectura» recupera el último avance local. «Ir al marcapáginas» conserva la selección manual y admite marcas anteriores.
+
+## Fase 3C.2
 
 - «Biblioteca» reúne en saga.html las cuatro novelas con sinopsis, fragmentos y acceso a sus fichas. La presentación de las ciudades se conserva después de la sala de lectura.
 - «Continuar lectura» indica la novela y el fragmento cuando existe un marcapáginas válido. La sala identifica la obra junto al título de la muestra.

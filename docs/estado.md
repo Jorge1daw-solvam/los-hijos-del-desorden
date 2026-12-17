@@ -1,12 +1,21 @@
 # Estado de Los Hijos del Desorden
 
-**Fase 3C.2 pendiente de aprobación** en `feat/biblioteca-editorial`. Revisión funcional `8afd72b`. Develop incorpora la fase 3C.1 aprobada en `75c5000`. Main sigue en `b07c6f7`.
+**Fase 3C.3 pendiente de aprobación** en `feat/lector-hibrido`. Revisión funcional `780eb53`. Develop y la biblioteca aprobada coinciden en `edd9e4e`. Main sigue en `b07c6f7`.
 
 La prioridad es que lectores de 12 a 18 años descubran y lean historias. Hay 15 páginas HTML con estilos en css/, datos en datos/, lógica en js/ y recursos en assets/. El [mapa](arquitectura.md) explica el recorrido desde el emblema a ciudades, personajes, atlas, cuatro libros y muestras. También hay juegos, tienda de prueba y perfil local.
 
 - **Hecho.** La biblioteca en `saga.html` presenta las cuatro novelas y sus muestras. «Continuar lectura» muestra la novela y el fragmento guardados. Las ciudades y las novedades siguen disponibles después del lector.
 - **Aprobado.** Conservar tecnología, canon e identidad. Alcance y límites en [decisiones](decisiones.md).
-- **Abierto.** Falta validar con lectores de pantalla y dispositivos físicos. Galería carga 8,02 MB en escritorio. No se identificó un catálogo específico de cuentos.
+- **Siguiente paso.** Esperar la aprobación de Jorge antes de integrar 3C.3 o iniciar 3C.4.
+
+## Validación de 3C.3
+
+Chromium local con movimiento reducido y vistas de 320 × 568, 390 × 844, 768 × 1024 y 1366 × 800. Capturas del primer fragmento en [móvil](capturas/lector-390.webp) y [escritorio](capturas/lector-1366.webp).
+
+- Se compararon los ocho textos con los datos originales. Se probaron enlaces directos de las cuatro novelas, Anterior, Siguiente, Atrás, Adelante, ambos temas, tamaños extremos, entrada con Intro y salida con Escape, foco visible y anchura sin desbordamiento. Sin excepciones JS ni respuestas HTTP de error observadas en esos recorridos.
+- En escritorio, contraste calculado con colores CSS de texto y fondo base de 13,30:1 en claro y 13,26:1 en oscuro. Indicador y botones medidos por encima de 7:1.
+- Se probaron guardado manual y automático, acceso desde biblioteca, visitas pasivas, datos antiguos, corruptos y fuera de rango, bloqueo de almacenamiento y recuperación tras recargar y reabrir Chromium con el mismo perfil. Con 40 bloques temporales, incluida una imagen, se conservó el bloque 12 al ampliar letra, cambiar orientación y retomar. No se publicaron datos de prueba.
+- Carrito comprobado con una y dos unidades, totales, persistencia y eliminación sin pedidos. Quedan pendientes dispositivos físicos y lectores de pantalla.
 - **Siguiente paso.** Esperar la aprobación de Jorge para integrar 3C.2 en develop y comenzar 3C.3. Pendientes las pruebas con lectores nuevos y la selección de cuentos.
 
 ## Validación de 3C.2
