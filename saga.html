@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/personalizacion.css">
   <link rel="stylesheet" href="css/mercado.css">
   <link rel="stylesheet" href="css/biblioteca.css">
+  <link rel="stylesheet" href="css/lector.css">
  </head>
  <body data-document-page="saga" data-mode="neutral" data-page="saga">
   <a class="v4-skip" href="#v4-main">
@@ -43,38 +44,28 @@
     </section>
     <section class="section v2-section" data-nav-label="Lectura" id="v2-reader">
      <div class="shell">
-      <div class="eyebrow">
-       Archivo del Desorden
+      <header class="reader-heading">
+       <a href="#books">← Volver a la biblioteca</a>
+       <h2>Sala de lectura</h2>
+       <div id="reader-tabs" role="group" aria-label="Seleccionar novela"></div>
+      </header>
+      <div class="reader-tools" role="group" aria-label="Ajustes de lectura">
+       <button id="reader-smaller" aria-label="Reducir tamaño del texto">A−</button>
+       <button id="reader-larger" aria-label="Aumentar tamaño del texto">A+</button>
+       <button id="reader-night" aria-pressed="false">Modo nocturno</button>
+       <button id="reader-focus" aria-pressed="false">Sin distracciones</button>
       </div>
-      <h2>
-       Sala de lectura
-      </h2>
-      <p>
-       Lee dos fragmentos de cada volumen y guarda el punto donde te quedaste.
-      </p>
-      <div class="v2-actions" id="reader-tabs">
+      <article id="reader-page" tabindex="-1" aria-live="polite"></article>
+      <div class="reader-navigation" role="group" aria-label="Fragmentos">
+       <button id="reader-prev">Anterior</button>
+       <button id="reader-next">Siguiente</button>
       </div>
-      <article class="v2-paper" id="reader-page" tabindex="-1" aria-live="polite">
-      </article>
-      <div class="v2-actions">
-       <button class="btn secondary" id="reader-prev">
-        Anterior
-       </button>
-       <button class="btn secondary" id="reader-next">
-        Siguiente
-       </button>
-       <button class="btn" id="reader-save">
-        Guardar marcapáginas
-       </button>
-       <button class="btn secondary" id="reader-resume" hidden>
-        Continuar lectura
-       </button>
-       <button class="btn secondary" id="reader-night" aria-pressed="false">
-        Modo nocturno
-       </button>
+      <div class="reader-bookmarks" role="group" aria-label="Progreso de lectura">
+       <button id="reader-save">Guardar marcapáginas</button>
+       <button id="reader-mark" hidden>Ir al marcapáginas</button>
+       <button id="reader-resume" hidden>Continuar lectura</button>
       </div>
-      <p aria-live="polite" id="reader-status">
-      </p>
+      <p role="status" id="reader-status"></p>
      </div>
     </section>
     <div class="hero" id="ciudades" data-nav-label="Ciudades">

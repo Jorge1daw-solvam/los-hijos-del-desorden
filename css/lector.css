@@ -1,0 +1,149 @@
+/* Sala de lectura. El texto fluye sin depender de la altura de la cubierta. */
+#v2-reader {
+    --paper-color: #faf0dc;
+    --ink: #30241d;
+    --imprint: #7a4224;
+    padding: clamp(16px, 2.5vw, 36px) 0;
+    background: radial-gradient(ellipse at top, #38251a, #161211 65%);
+}
+#v2-reader.night {
+    --paper-color: #1c232a;
+    --ink: #f7e9d3;
+    --imprint: #f5bf87;
+    background: #101316;
+}
+#v2-reader .shell {width:min(94%, 1080px)}
+.reader-heading, .reader-tools, #reader-tabs, .reader-navigation, .reader-bookmarks {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+.reader-heading {justify-content:space-between}
+.reader-heading h2 {margin:0; color:#ffe0b0; font-size:clamp(2rem, 3.2vw, 2.8rem)}
+.reader-heading a {display:flex; align-items:center; min-height:44px; color:#ffce96}
+.reader-heading a:hover {text-decoration:underline}
+.reader-tools {padding:8px 0; margin:4px auto 8px}
+#v2-reader button {
+    min-height:44px;
+    min-width:44px;
+    padding:6px 12px;
+    border:1px solid #ba8456;
+    background:#211a17;
+    color:#ffe3bf;
+    font:600 .94rem/1.35 var(--lab-copy);
+    letter-spacing:normal;
+    text-transform:none;
+    box-shadow:none;
+    transform:none;
+    transition:none;
+}
+#v2-reader button:enabled:hover {background:#54321e; color:white}
+#v2-reader button[aria-pressed=true], #reader-next:enabled {
+    background:#f3bf85;
+    color:#22140b;
+    border-color:#ffdbaf;
+}
+#v2-reader button:disabled {opacity:1; color:#c4bcb2; border-color:#857565; cursor:default; background:#221f1c}
+#v2-reader :focus-visible {outline:3px solid #ffdc97; outline-offset:3px}
+#v2-reader :is(#reader-smaller, #reader-larger) {font:700 1.15rem Georgia,serif; padding:4px}
+#reader-page {
+    scroll-margin-top:64px;
+    overflow-wrap:anywhere;
+    color:var(--ink);
+    background:var(--paper-color);
+    border:1px solid #ce996a;
+    border-radius:4px;
+    box-shadow:0 3px #896342, 0 6px #48261c, 0 15px 32px #0006;
+}
+.reader-front, .reader-text {
+    padding:clamp(16px, 4vw, 48px);
+    min-width:0;
+}
+.reader-front {
+    display:grid;
+    align-content:center;
+    justify-items:center;
+    gap:10px;
+    text-align:center;
+    border-bottom:1px solid #ba8456;
+}
+.reader-front img {display:none}
+.reader-front div, .reader-text > div {
+    color:var(--imprint);
+    font:700 .88rem/1.5 var(--lab-copy);
+    letter-spacing:.08em;
+    text-transform:uppercase;
+}
+.reader-front h3 {
+    margin:0;
+    font:700 clamp(1.8rem, 3vw, 2.7rem)/1.07 var(--lab-type);
+    color:inherit;
+    text-wrap:balance;
+}
+.reader-text {align-self:center; width:100%; max-width:44rem; margin:auto}
+.reader-text > div {margin-bottom:1rem}
+#reader-page p {
+    margin:0;
+    color:inherit;
+    font:var(--reader-size, 1.25rem)/1.7 Georgia,serif;
+}
+#reader-page p + p {margin-top:1em}
+.reader-text img {display:block; max-width:100%; height:auto; margin:1.5em auto}
+.reader-navigation {margin:24px auto 12px}
+#v2-reader .reader-navigation button {min-width:8rem}
+#reader-status {margin:12px auto 0; color:#ffe5bd; text-align:center}
+
+@media (min-width:960px) {
+    #reader-page {display:grid; grid-template-columns:45% 55%}
+    .reader-front {
+        align-content:start;
+        border-bottom:0;
+        border-right:1px solid #b68756;
+        background:linear-gradient(to left, #4024102b, transparent 9%);
+        box-shadow:inset 0 0 0 10px var(--paper-color), inset 0 0 0 11px #b68756;
+    }
+    .reader-front img {
+        display:block;
+        width:auto;
+        height:clamp(160px, 24vh, 240px);
+        max-width:100%;
+        object-fit:contain;
+        margin-bottom:10px;
+        box-shadow:0 8px 16px #24140844;
+    }
+    .reader-text {
+        background:linear-gradient(to right, #40241025, transparent 8%);
+        align-self:stretch;
+        margin:0;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+    }
+}
+@media (max-width:959px) {
+    .reader-heading {flex-direction:column}
+    .reader-heading h2 {margin-bottom:6px}
+}
+@media (max-width:520px) {
+    #reader-tabs {width:100%; gap:5px}
+    #v2-reader #reader-tabs button {flex:1; padding-inline:2px; font-size:.86rem}
+    #v2-reader .reader-tools button {flex:0 0 44px; padding-inline:2px; font-size:.88rem}
+    #v2-reader .reader-tools button:nth-child(n+3) {flex:1; min-width:min-content}
+    .reader-tools {gap:5px}
+    .reader-bookmarks button {flex:auto}
+}
+
+/* En lectura aislada, la salida sigue disponible incluso en relatos largos. */
+.reading-focus > :not(main, script), .reading-focus #view-neutral > :not(#v2-reader),
+.reading-focus .reader-heading {display:none}
+.reading-focus #v2-reader {min-height:100vh; padding-top:0}
+.reading-focus .reader-tools {
+    position:sticky;
+    top:0;
+    z-index:2;
+    margin-top:0;
+    background:#161211;
+}
+.reading-focus #v2-reader button {scroll-margin-top:80px}
