@@ -1,6 +1,6 @@
 # Estado de Los Hijos del Desorden
 
-**Fase 3C.3 pendiente de aprobación** en `feat/lector-hibrido`. Revisión funcional `780eb53`. Develop y la biblioteca aprobada coinciden en `edd9e4e`. Main sigue en `b07c6f7`.
+**Fase 3C.3 pendiente de aprobación** en `feat/lector-hibrido`. Revisión funcional `51d7e83`. Develop y la biblioteca aprobada coinciden en `edd9e4e`. Main sigue en `b07c6f7`.
 
 La prioridad es que lectores de 12 a 18 años descubran y lean historias. Hay 15 páginas HTML con estilos en css/, datos en datos/, lógica en js/ y recursos en assets/. El [mapa](arquitectura.md) explica el recorrido desde el emblema a ciudades, personajes, atlas, cuatro libros y muestras. También hay juegos, tienda de prueba y perfil local.
 
