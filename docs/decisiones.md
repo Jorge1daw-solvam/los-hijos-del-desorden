@@ -60,3 +60,11 @@ Jorge aprobó la integración de 3C.2 y el desarrollo de 3C.3. Se mantiene una s
 - «Continuar lectura» usa el avance válido o, en su ausencia, la marca manual. Guardar a mano actualiza ambos. Elegir una muestra, navegar entre fragmentos o recuperar una posición actualiza solo el avance. El desplazamiento con rueda, gesto táctil o teclas registra el bloque central tras 350 ms de pausa. Se completa el guardado pendiente al ocultar o abandonar la página. Cargar una URL por sí solo conserva los datos.
 - `lhdd2:reader` guarda dark (booleano) y size (índice de 0 a 5, de 1 a 2 rem). La vista sin distracciones es temporal. Se descartan posiciones ilegibles o inválidas. Los fallos de escritura se indican en la sala.
 - El renderizador acepta una cadena o una lista de párrafos e imágenes con src, alt, width y height. Para cuentos aprobados, usar identificadores propios de obra y sección independientes del catálogo y reutilizar el renderizado por bloques. El punto de retorno tiene precisión de bloque, no de palabra.
+
+## Cuentos editoriales · 3C.4A
+
+La colección «Historias entre vapor y hollín» se genera antes de la navegación compartida. Si el catálogo está vacío no se muestra la sección ni su enlace. No se crean fichas provisionales.
+
+Cada entrada de `LHDD_CUENTOS` en `datos/cuentos.js` contiene id (slug estable), name, synopsis, city, minutes, cover y chapters. Cada capítulo incluye id, title y blocks en orden editorial. Un bloque es un párrafo literal o una imagen con src, alt, width y height, como la cubierta. Agrupar recursos por cuento en `assets/cuentos/<id>/`. Los enlaces finales opcionales se agrupan por id en `LHDD_ENLACES_CUENTOS`.
+
+El lector comparte ajustes con las novelas. Acepta `saga.html?cuento=<id>&capitulo=<id>#v2-reader` y omite capitulo para el primero. Cada tarjeta ofrece continuar su cuento. Las claves locales `lhdd2:story:<id>:reading` y `lhdd2:story:<id>:bookmark` contienen {version: 1, story, chapter, block}. Story y chapter son identificadores de texto y block es el índice desde cero. El guardado de novelas sigue separado.

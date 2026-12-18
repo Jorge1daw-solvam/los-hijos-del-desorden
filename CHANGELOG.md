@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## En preparación · Fase 3C.4A
+
+- Soporte de cuentos por capítulos con ilustraciones, accesos al universo y progreso independiente. Pendiente el contenido editorial del primer cuento.
+
 ## Sin publicar · Fase 3C.3
 
 - Libro abierto desde 960 px y lectura vertical en pantallas estrechas. Seis tamaños de letra, modo nocturno y lectura sin distracciones con salida por botón o Escape.

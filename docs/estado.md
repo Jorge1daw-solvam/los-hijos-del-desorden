@@ -1,12 +1,19 @@
 # Estado de Los Hijos del Desorden
 
-**Fase 3C.3 pendiente de aprobación** en `feat/lector-hibrido`. Revisión funcional `51d7e83`. Develop y la biblioteca aprobada coinciden en `edd9e4e`. Main sigue en `b07c6f7`.
+**3C.4A en curso** en `feat/cuentos-editoriales`, desde `8845398`. La base incluye tres commits sobre develop. No se han fusionado ramas.
+
+**Fase 3C.3 pendiente de integración** en `feat/lector-hibrido`. Revisión funcional `51d7e83`. Develop y la biblioteca aprobada coinciden en `edd9e4e`. Main sigue en `b07c6f7`.
 
 La prioridad es que lectores de 12 a 18 años descubran y lean historias. Hay 15 páginas HTML con estilos en css/, datos en datos/, lógica en js/ y recursos en assets/. El [mapa](arquitectura.md) explica el recorrido desde el emblema a ciudades, personajes, atlas, cuatro libros y muestras. También hay juegos, tienda de prueba y perfil local.
 
 - **Hecho.** La biblioteca en `saga.html` presenta las cuatro novelas y sus muestras. «Continuar lectura» muestra la novela y el fragmento guardados. Las ciudades y las novedades siguen disponibles después del lector.
 - **Aprobado.** Conservar tecnología, canon e identidad. Alcance y límites en [decisiones](decisiones.md).
-- **Siguiente paso.** Esperar la aprobación de Jorge antes de integrar 3C.3 o iniciar 3C.4.
+- **Siguiente paso.** Recibir el paquete de «El pájaro de cobre», cotejar ficha, texto y posiciones de las dos ilustraciones, completar la lectura y capturar escritorio y móvil. La colección permanece oculta sin datos editoriales.
+
+## Validación parcial de 3C.4A
+
+- Chromium a 320, 390 y 1366 px con cinco capítulos y dos imágenes inyectados solo durante la prueba. Se comprobaron navegación, historial, carga y decodificación de imágenes, modo nocturno, aumento de letra, aislamiento, recuperación tras recarga y separación de la marca de novela. Se verificaron los dos distritos y la entrada de Autómatas. Falta validar la obra real.
+- Se contrastaron los ocho fragmentos de novelas a 320, 390, 768 y 1366 px, con navegación y ajustes. Se repitieron las pruebas de persistencia, bloqueo de almacenamiento y carrito con cambio de cantidad, totales, reapertura y eliminación sin pedidos.
 
 ## Validación de 3C.3
 
