@@ -165,5 +165,15 @@
 #v2-reader .story-end a:focus-visible {outline-color:var(--ink)}
 @media (min-width:960px) {
     #v2-reader.story #reader-page {grid-template-columns:34% 66%}
-    .story .reader-front {position:sticky; top:80px; align-self:start}
+    .story-cover {border-right:1px solid #b68756}
+    .story .reader-front {position:sticky; top:80px; border-right:0; padding:32px 18px}
+    .story .reader-text {margin-inline:auto}
 }
+.reader-text blockquote {
+    margin:0 0 1.5em;
+    padding-left:1em;
+    border-left:2px solid #ba8456;
+    color:var(--imprint);
+    font:italic var(--reader-size)/1.55 Georgia,serif;
+}
+.reader-text .story-ending {margin:2em 0 1em; text-align:center}

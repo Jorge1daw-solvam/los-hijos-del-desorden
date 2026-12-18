@@ -34,6 +34,11 @@
 
     function blockElement(item) {
         if (typeof item === 'string') return el('p', item);
+        if (item.type === 'paragraph') {
+            const paragraph = el('p');
+            paragraph.append(item.italic ? el('em', item.text) : item.text);
+            return paragraph;
+        }
         const image = el('img');
         image.loading = 'lazy';
         image.src = item.src;
@@ -63,8 +68,13 @@
         const text = el('div', undefined, 'reader-text');
         blocks = content(book, part).map(blockElement);
         text.append(el('div', `${label} ${part + 1} de ${total}`, 'v2-compact'), ...blocks);
-        page.replaceChildren(front, text);
+        if (story && !part && story.epigraph)
+            text.insertBefore(el('blockquote', story.epigraph), blocks[0]);
+        const left = story ? el('div', undefined, 'story-cover') : front;
+        if (story) left.append(front);
+        page.replaceChildren(left, text);
         if (story && part === total - 1) {
+            if (story.ending) text.append(el('div', story.ending, 'story-ending'));
             const end = el('nav', undefined, 'story-end');
             end.setAttribute('aria-label', 'Al terminar el cuento');
             for (const [name, href] of [['Volver a la biblioteca', '#cuentos'], ...(window.LHDD_ENLACES_CUENTOS[story.id] || [])]) {
@@ -174,9 +184,11 @@
         const story = stories.get(bookId);
         if (story) {
             const part = story.chapters.findIndex(c => c.id === data.chapter);
-            if (data.version === 1 && data.story === bookId && part >= 0 &&
-                Number.isInteger(data.block) && data.block >= 0 && data.block < content(bookId, part).length)
-                return {bi: bookId, pi: part, block: data.block};
+            if (data.version !== 1 || data.story !== bookId || part < 0) return;
+            const items = content(bookId, part);
+            const block = data.blockId ? items.findIndex(item => item.id === data.blockId) : data.block;
+            if (Number.isInteger(block) && block >= 0 && block < items.length)
+                return {bi: bookId, pi: part, block};
             return;
         }
         if (data.version === 2) {
@@ -209,7 +221,8 @@
     function remember(manual = false) {
         const story = stories.get(bi);
         const data = story
-            ? { version: 1, story: bi, chapter: story.chapters[pi].id, block: current }
+            ? { version: 1, story: bi, chapter: story.chapters[pi].id,
+                block: current, blockId: content(bi, pi)[current].id }
             : { version: 2, work: novels[bi].id, bi, pi, block: current };
         const saved = save(storageKey('reading', bi), data);
         if (manual) {
