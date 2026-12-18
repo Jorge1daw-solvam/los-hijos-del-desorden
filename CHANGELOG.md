@@ -1,8 +1,8 @@
 # Historial de cambios
 
-## En preparación · Fase 3C.4A
+## Sin publicar · Fase 3C.4A
 
-- Soporte de cuentos por capítulos con ilustraciones, accesos al universo y progreso independiente. Pendiente el contenido editorial del primer cuento.
+- Soporte de cuentos por capítulos con ilustraciones, accesos al universo y progreso independiente. «El pájaro de cobre» abre la colección «Historias entre vapor y hollín» con cinco capítulos ilustrados.
 
 ## Sin publicar · Fase 3C.3
 

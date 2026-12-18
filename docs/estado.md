@@ -1,18 +1,20 @@
 # Estado de Los Hijos del Desorden
 
-**3C.4A en curso** en `feat/cuentos-editoriales`, desde `8845398`. La base incluye tres commits sobre develop. No se han fusionado ramas.
+**3C.4A pendiente de aprobación** en `feat/cuentos-editoriales`, desde `8845398`. La base incluye tres commits sobre develop. No se han fusionado ramas.
 
 **Fase 3C.3 pendiente de integración** en `feat/lector-hibrido`. Revisión funcional `51d7e83`. Develop y la biblioteca aprobada coinciden en `edd9e4e`. Main sigue en `b07c6f7`.
 
 La prioridad es que lectores de 12 a 18 años descubran y lean historias. Hay 15 páginas HTML con estilos en css/, datos en datos/, lógica en js/ y recursos en assets/. El [mapa](arquitectura.md) explica el recorrido desde el emblema a ciudades, personajes, atlas, cuatro libros y muestras. También hay juegos, tienda de prueba y perfil local.
 
-- **Hecho.** La biblioteca en `saga.html` presenta las cuatro novelas y sus muestras. «Continuar lectura» muestra la novela y el fragmento guardados. Las ciudades y las novedades siguen disponibles después del lector.
+- **Hecho.** La biblioteca en `saga.html` presenta las cuatro novelas, sus muestras y el cuento completo «El pájaro de cobre». «Continuar lectura» muestra la novela y el fragmento guardados. Las ciudades y las novedades siguen disponibles después del lector.
 - **Aprobado.** Conservar tecnología, canon e identidad. Alcance y límites en [decisiones](decisiones.md).
-- **Siguiente paso.** Recibir el paquete de «El pájaro de cobre», cotejar ficha, texto y posiciones de las dos ilustraciones, completar la lectura y capturar escritorio y móvil. La colección permanece oculta sin datos editoriales.
+- **Siguiente paso.** Revisar el cuento y sus ilustraciones con Jorge antes de integrar la rama o avanzar de fase.
 
-## Validación parcial de 3C.4A
+## Validación de 3C.4A
 
-- Chromium a 320, 390 y 1366 px con cinco capítulos y dos imágenes inyectados solo durante la prueba. Se comprobaron navegación, historial, carga y decodificación de imágenes, modo nocturno, aumento de letra, aislamiento, recuperación tras recarga y separación de la marca de novela. Se verificaron los dos distritos y la entrada de Autómatas. Falta validar la obra real.
+- Chromium a 320, 390, 768 y 1366 px con el cuento original. Se compararon los cinco capítulos, los 100 párrafos, las cursivas y el orden de las imágenes con el JSON. El cierre «— FIN —» procede de cuento.md. Se verificaron portada, despertar y despedida. Las dos imágenes interiores siguen a p21 de los capítulos II y V respectivamente.
+- Se probaron navegación, historial, modo nocturno, aumento de letra, aislamiento, recarga y separación de la marca de novela. El progreso automático recuperó p13 del capítulo IV en móvil. Se abrieron los dos distritos, Autómatas y la biblioteca desde el final. Sin errores JS ni HTTP observados en estos recorridos. Quedan pendientes lectores de pantalla y dispositivos físicos.
+- Capturas de la ficha en [móvil](capturas/pajaro-cuento-390.webp) y [escritorio](capturas/pajaro-cuento-1366.webp). Lectura nocturna en [móvil](capturas/pajaro-lectura-390.webp) y [escritorio](capturas/pajaro-lectura-1366.webp).
 - Se contrastaron los ocho fragmentos de novelas a 320, 390, 768 y 1366 px, con navegación y ajustes. Se repitieron las pruebas de persistencia, bloqueo de almacenamiento y carrito con cambio de cantidad, totales, reapertura y eliminación sin pedidos.
 
 ## Validación de 3C.3
