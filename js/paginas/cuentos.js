@@ -22,7 +22,10 @@
         info.append(el('h3', story.name),
             el('p', `${story.city} · ${story.chapters.length} capítulos · ${story.minutes} min`, 'cuento-datos'),
             el('p', story.synopsis));
-        card.append(cover, info, read, resume);
+        const stage = el('div', undefined, 'cuento-portada');
+        stage.append(cover);
+        info.append(read, resume);
+        card.append(stage, info);
         $('#coleccion').append(card);
     }
 })();

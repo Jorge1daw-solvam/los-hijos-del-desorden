@@ -177,3 +177,35 @@
     font:italic var(--reader-size)/1.55 Georgia,serif;
 }
 .reader-text .story-ending {margin:2em 0 1em; text-align:center}
+
+/* Índice del cuento en la página izquierda o sobre el texto en móvil. */
+.story .reader-front h3 {font-size:2rem}
+.story .reader-text h4 {font:700 2.2rem/1.08 var(--lab-type); color:inherit; margin:0 0 22px}
+.story .reader-text img {border:1px solid #9a6a45}
+#v2-reader.story #reader-tabs {display:grid; width:100%; gap:5px}
+#v2-reader.story #reader-tabs button {
+    background:transparent;
+    text-align:left;
+    border-color:transparent;
+    color:var(--ink);
+    font-weight:400;
+    padding:7px 9px;
+}
+#v2-reader.story #reader-tabs button:is([aria-pressed=true],:hover) {
+    border-color:#a87b52;
+    background:#ac835e22;
+    font-weight:700;
+}
+#v2-reader.story #reader-tabs button:focus-visible {outline-color:var(--ink)}
+@media (min-width:960px) {
+    .story .reader-front img {height:180px; margin-bottom:4px}
+    .story .reader-front {padding:24px 20px}
+}
+@media (max-width:959px) {
+    .story .reader-front {grid-template-columns:75px minmax(0,1fr); align-items:center; text-align:left}
+    .story .reader-front img {display:block; width:75px; height:auto}
+    .story .reader-front h3 {font-size:1.65rem; justify-self:start}
+    #v2-reader.story #reader-tabs {grid-column:1/-1; display:flex; flex-wrap:nowrap; overflow-x:auto; justify-content:start; padding:6px}
+    #v2-reader.story #reader-tabs button {flex:none; max-width:180px; font-size:.82rem}
+    .story .reader-text h4 {font-size:1.85rem}
+}

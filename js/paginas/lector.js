@@ -65,12 +65,17 @@
         $('.reader-navigation').setAttribute('aria-label', story ? 'Capítulos' : 'Fragmentos');
         const front = el('div', undefined, 'reader-front');
         const cover = blockElement(story ? story.cover : {...work, src: work.img, alt: ''});
-        front.append(cover, el('div', work.name), el('h3', title));
+        front.append(cover);
+        if (story) front.append(el('h3', work.name));
+        else front.append(el('div', work.name), el('h3', title));
         const text = el('div', undefined, 'reader-text');
         blocks = content(book, part).map(blockElement);
         text.append(el('div', `${label} ${part + 1} de ${total}`, 'v2-compact'), ...blocks);
+        if (story) text.insertBefore(el('h4', title), blocks[0]);
         if (story && !part && story.epigraph)
             text.insertBefore(el('blockquote', story.epigraph), blocks[0]);
+        const tabs = $('#reader-tabs');
+        (story ? front : $('.reader-heading')).append(tabs);
         const left = story ? el('div', undefined, 'story-cover') : front;
         if (story) left.append(front);
         page.replaceChildren(left, text);
@@ -85,10 +90,9 @@
             }
             page.append(end);
         }
-        const tabs = $('#reader-tabs');
         tabs.setAttribute('aria-label', story ? 'Seleccionar capítulo' : 'Seleccionar novela');
         tabs.replaceChildren(...(story ? story.chapters : novels).map((item, i) => {
-            const tab = button(story ? 'Cap. ' + (i + 1) : 'Libro ' + item.roman, () => {
+            const tab = button(story ? item.title : 'Libro ' + item.roman, () => {
                 navigate(story ? book : i, story ? i : 0);
                 earn('reader');
             });
@@ -96,6 +100,11 @@
             if (story) tab.setAttribute('aria-label', 'Capítulo ' + (i + 1) + '. ' + item.title);
             return tab;
         }));
+        if (story && tabs.scrollWidth > tabs.clientWidth) {
+            const selected = tabs.children[part];
+            tabs.scrollLeft += selected.getBoundingClientRect().left - tabs.getBoundingClientRect().left
+                + (selected.offsetWidth - tabs.clientWidth) / 2;
+        }
         $('#reader-prev').disabled = pi === 0;
         $('#reader-next').disabled = pi === total - 1;
         updateBookmark();
