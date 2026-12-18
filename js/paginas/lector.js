@@ -60,6 +60,7 @@
         status.textContent = '';
         intentUntil = current = 0;
         reader.classList.toggle('story', !!story);
+        $('.reader-heading a').textContent = story ? '← Volver a la colección' : '← Volver a la biblioteca';
         $('.reader-heading a').href = story ? '#cuentos' : '#books';
         $('.reader-navigation').setAttribute('aria-label', story ? 'Capítulos' : 'Fragmentos');
         const front = el('div', undefined, 'reader-front');
@@ -77,14 +78,24 @@
             if (story.ending) text.append(el('div', story.ending, 'story-ending'));
             const end = el('nav', undefined, 'story-end');
             end.setAttribute('aria-label', 'Al terminar el cuento');
-            for (const [name, href] of [['Volver a la biblioteca', '#cuentos'], ...(window.LHDD_ENLACES_CUENTOS[story.id] || [])]) {
+            for (const [name, href] of [['Volver a la colección', '#cuentos'], ...(window.LHDD_ENLACES_CUENTOS[story.id] || [])]) {
                 const link = el('a', name);
                 link.href = href;
                 end.append(link);
             }
             page.append(end);
         }
-        $$('button', $('#reader-tabs')).forEach((b, i) => b.setAttribute('aria-pressed', String(i === bi)));
+        const tabs = $('#reader-tabs');
+        tabs.setAttribute('aria-label', story ? 'Seleccionar capítulo' : 'Seleccionar novela');
+        tabs.replaceChildren(...(story ? story.chapters : novels).map((item, i) => {
+            const tab = button(story ? 'Cap. ' + (i + 1) : 'Libro ' + item.roman, () => {
+                navigate(story ? book : i, story ? i : 0);
+                earn('reader');
+            });
+            tab.setAttribute('aria-pressed', String(i === (story ? part : book)));
+            if (story) tab.setAttribute('aria-label', 'Capítulo ' + (i + 1) + '. ' + item.title);
+            return tab;
+        }));
         $('#reader-prev').disabled = pi === 0;
         $('#reader-next').disabled = pi === total - 1;
         updateBookmark();
@@ -164,10 +175,6 @@
         earn('reader');
     }));
 
-    samples.forEach((_, i) => $('#reader-tabs').append(button('Libro ' + ['I', 'II', 'III', 'IV'][i], () => {
-        navigate(i, 0);
-        earn('reader');
-    })));
     $('#reader-prev').onclick = () => navigate(bi, pi - 1);
     $('#reader-next').onclick = () => {
         navigate(bi, pi + 1);
@@ -211,7 +218,10 @@
             const id = button.dataset.story;
             const last = position('reading', id) || position('bookmark', id);
             button.hidden = !last;
-            if (last) button.textContent = 'Continuar · Capítulo ' + (last.pi + 1);
+            if (last) {
+                button.textContent = 'Continuar · Capítulo ' + (last.pi + 1);
+                button.setAttribute('aria-label', button.textContent + ' de ' + stories.get(id).name);
+            }
         }
         const manual = position('bookmark', bi);
         mark.hidden = !manual;
