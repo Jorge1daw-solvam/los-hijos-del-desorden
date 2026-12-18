@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## Sin publicar · Fase 3C.4B
+
+- «La ruta que faltaba» y «El turno de las calderas» completan la colección de tres cuentos con sus portadas y cuatro ilustraciones interiores.
+- Nueva estantería adaptable e índice de capítulos con acceso directo. Cada cuento conserva su propio progreso y marcapáginas.
+
 ## Sin publicar · Fase 3C.4A
 
 - Soporte de cuentos por capítulos con ilustraciones, accesos al universo y progreso independiente. «El pájaro de cobre» abre la colección «Historias entre vapor y hollín» con cinco capítulos ilustrados.

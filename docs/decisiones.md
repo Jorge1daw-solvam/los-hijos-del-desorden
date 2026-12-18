@@ -68,3 +68,9 @@ La colección «Historias entre vapor y hollín» se genera antes de la navegaci
 Cada entrada de `LHDD_CUENTOS` en `datos/cuentos.js` contiene id (slug estable), name, synopsis, city, minutes, cover y chapters. Cada capítulo incluye id, title y blocks en orden editorial. Se conservan los ID de bloque del paquete. Un bloque puede ser texto literal, un párrafo con text e italic o una imagen con src, alt, width y height, como la cubierta. Agrupar recursos por cuento en `assets/cuentos/<id>/`. Los enlaces finales opcionales se agrupan por id en `LHDD_ENLACES_CUENTOS`.
 
 El lector comparte ajustes con las novelas. Acepta `saga.html?cuento=<id>&capitulo=<id>#v2-reader` y omite capitulo para el primero. Cada tarjeta ofrece continuar su cuento. Las claves locales `lhdd2:story:<id>:reading` y `lhdd2:story:<id>:bookmark` contienen {version: 1, story, chapter, block, blockId}. Se prioriza blockId cuando existe y se admiten las posiciones anteriores por índice. Story y chapter son identificadores de texto y block es el índice desde cero. El guardado de novelas sigue separado.
+
+## Colección completa · 3C.4B
+
+La estantería sigue el orden del catálogo. La ruta que faltaba y El turno de las calderas preceden a El pájaro de cobre. El prototipo se usó como referencia visual. Las tarjetas ocupan tres columnas desde 641 px y una columna con cubierta lateral en móvil. El índice comparte los controles de navegación del lector y muestra el capítulo activo en pantallas estrechas.
+
+Se mantienen los ID originales y las claves de guardado de 3C.4A. Las imágenes de La ruta que faltaba siguen a III/p15 y V/p04. Las de El turno de las calderas siguen a II/p13 y IV/p16. Cada obra tiene sus propios enlaces al atlas y al archivo correspondiente. Para ampliar el catálogo, revisar también el subtítulo de la colección.

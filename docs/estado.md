@@ -1,14 +1,21 @@
 # Estado de Los Hijos del Desorden
 
-**3C.4A pendiente de aprobación** en `feat/cuentos-editoriales`, desde `8845398`. La base incluye tres commits sobre develop. No se han fusionado ramas.
+**3C.4B pendiente de aprobación** en `feat/cuentos-editoriales`, sobre la entrega 3C.4A (`0bdd621`), que incluye el lector híbrido. No se han fusionado ramas.
 
 **Fase 3C.3 pendiente de integración** en `feat/lector-hibrido`. Revisión funcional `51d7e83`. Develop y la biblioteca aprobada coinciden en `edd9e4e`. Main sigue en `b07c6f7`.
 
 La prioridad es que lectores de 12 a 18 años descubran y lean historias. Hay 15 páginas HTML con estilos en css/, datos en datos/, lógica en js/ y recursos en assets/. El [mapa](arquitectura.md) explica el recorrido desde el emblema a ciudades, personajes, atlas, cuatro libros y muestras. También hay juegos, tienda de prueba y perfil local.
 
-- **Hecho.** La biblioteca en `saga.html` presenta las cuatro novelas, sus muestras y el cuento completo «El pájaro de cobre». «Continuar lectura» muestra la novela y el fragmento guardados. Las ciudades y las novedades siguen disponibles después del lector.
+- **Hecho.** La biblioteca en `saga.html` presenta las cuatro novelas, sus muestras y los tres cuentos de «Historias entre vapor y hollín». «Continuar lectura» muestra la novela y el fragmento guardados. Las ciudades y las novedades siguen disponibles después del lector.
 - **Aprobado.** Conservar tecnología, canon e identidad. Alcance y límites en [decisiones](decisiones.md).
-- **Siguiente paso.** Revisar el cuento y sus ilustraciones con Jorge antes de integrar la rama o avanzar de fase.
+- **Siguiente paso.** Revisar la colección con Jorge. Esperar aprobación antes de integrar o comenzar otra fase.
+
+## Validación de 3C.4B
+
+- Chromium a 320, 390, 768 y 1366 px. Se recorrieron los quince capítulos y se cotejaron párrafos, cursivas y orden de ilustraciones con los JSON. Los dos manuscritos nuevos se reconstruyeron desde esos datos y coincidieron con los Markdown. Se comparó el objeto de El pájaro de cobre con la revisión anterior y se conservaron sus tres imágenes.
+- Se probaron las portadas y seis ilustraciones, enlaces directos, navegación con Intro y Escape, tamaño, modo nocturno, modo sin distracciones, historial, retorno y marcas independientes tras recarga. A 320 px se recuperaron los bloques p07, p08 y p11 del capítulo IV de los tres cuentos en orden de colección. Texto principal sobre fondo base de 13,30:1 en claro y 13,26:1 en nocturno.
+- Se verificaron los nueve destinos relacionados, incluidos los filtros de ciudad y los distritos seleccionados, los ocho fragmentos de novelas y el carrito con cantidades, totales, persistencia y eliminación sin pedidos. Sin desbordamiento de página ni errores de consola observados en los recorridos finales de cuentos. Pendientes dispositivos físicos y lectores de pantalla.
+- Estantería en [escritorio](capturas/coleccion-1366.webp) y [móvil](capturas/coleccion-390.webp). Capítulo III de La ruta que faltaba en [escritorio](capturas/capitulo-1366.webp) y [móvil](capturas/capitulo-390.webp).
 
 ## Validación de 3C.4A
 
