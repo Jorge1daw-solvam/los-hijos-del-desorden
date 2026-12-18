@@ -94,32 +94,48 @@
 
 #cuentos[hidden], .retomar-cuento[hidden] {display:none}
 #cuentos {
-    background:linear-gradient(#100c09, #251912);
-    padding:32px 0 52px;
+    padding:clamp(22px,3vw,42px) 0;
+    background:radial-gradient(ellipse at top, #3d281b, #140e0b 75%);
 }
-#titulo-cuentos {margin:0; color:#ffdfaf; font:700 clamp(2.4rem,4vw,4rem)/1 var(--lab-type)}
-.cuento {
+#cuentos .shell {width:min(94%,1140px)}
+#titulo-cuentos {
+    margin:0;
+    color:#ffdfaf;
+    text-wrap:balance;
+    font:700 clamp(2.15rem,4vw,3.8rem)/1.05 var(--lab-type);
+}
+#coleccion {
     display:grid;
-    grid-template-columns: minmax(150px, 30%) 1fr;
-    align-items:center;
-    gap:clamp(20px,5vw,64px);
-    max-width:900px;
-    margin:24px auto 0;
-    padding:clamp(18px,4vw,46px);
-    background:radial-gradient(ellipse at left, #48301f, #19120f 80%);
-    border:1px solid #aa7549;
-    outline:1px solid #805632;
-    outline-offset:-7px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(12px,2vw,28px);
 }
-.cuento img {width:100%; height:auto; box-shadow:0 12px 24px #0009}
-.cuento h3 {margin:0; color:#ffe2b7; font:700 clamp(2rem,4vw,3rem)/1.08 var(--lab-type)}
-.cuento p {color:#fff1dc; font:1.12rem/1.6 var(--lab-copy)}
-.cuento .cuento-datos {color:#efbd8b; font-size:1rem}
-.leer-cuento, .retomar-cuento {
-    display:inline-flex;
+.cuento {
+    display:flex;
+    flex-direction:column;
     align-items:center;
+    text-align:center;
+    gap:14px;
+    padding:clamp(18px,2vw,30px);
+    background:radial-gradient(ellipse at top,#503222,#201610 72%);
+    border:1px solid #aa7549;
+    outline:1px solid #70462d;
+    outline-offset:-6px;
+}
+.cuento img {
+    width:min(72%,196px);
+    aspect-ratio:2/3;
+    object-fit:contain;
+    height:auto;
+    box-shadow:0 10px 22px #0009;
+}
+.cuento h3 {margin:0; color:#ffe2b7; font:700 clamp(1.7rem,2.4vw,2.25rem)/1.1 var(--lab-type)}
+.cuento p {margin:0; color:#fff1dc; font:1rem/1.5 var(--lab-copy)}
+.cuento .cuento-datos {color:#efbd8b; margin:8px 0; font-size:.94rem}
+.leer-cuento, .retomar-cuento {
+    display:flex;
+    align-items:center;
+    justify-content:center;
     min-height:44px;
-    margin:4px 8px 4px 0;
     padding:10px 16px;
     background:#f3bf85;
     color:#22140b;
@@ -127,9 +143,29 @@
     border:1px solid #f3bf85;
     cursor:pointer;
 }
+.leer-cuento {margin-top:auto}
 .retomar-cuento {background:#211a17; color:#ffe3bf}
+.cuento :is(a,button):focus-visible {outline:3px solid #ffdc97; outline-offset:3px}
 .cuento :is(a,button):hover {text-decoration:underline}
-@media (max-width:640px) {
-    .cuento {grid-template-columns:1fr; text-align:center}
-    .cuento img {width:min(60%,180px); justify-self:center}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .cuento img {transition:transform .2s ease}
+    .cuento:hover img {transform:translateY(-4px)}
+}
+@media (max-width:850px) {
+    #coleccion {grid-template-columns:1fr}
+    .cuento {
+        display:grid;
+        grid-template-columns:min(35%,155px) minmax(0,1fr);
+        gap:12px;
+        text-align:left;
+    }
+    .cuento img {width:100%; grid-row:1/3}
+    .cuento :is(a,button) {grid-column:2; padding-inline:4px; font-size:.94rem}
+    .cuento p {font-size:.94rem; line-height:1.4}
+    .cuento .cuento-datos {font-size:.87rem}
+}
+@media (max-width:480px) {
+    .cuento img {grid-row:1}
+    .cuento :is(a,button) {grid-column:1/-1}
+    .cuento h3 {font-size:1.5rem}
 }

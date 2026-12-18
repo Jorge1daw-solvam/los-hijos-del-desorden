@@ -11,7 +11,7 @@
         const card = el('article', undefined, 'cuento');
         const cover = el('img');
         Object.assign(cover, {loading: 'lazy', ...story.cover});
-        const info = el('div');
+        const info = el('div', undefined, 'cuento-info');
         const read = el('a', 'Leer cuento completo', 'leer-cuento');
         read.href = '?cuento=' + encodeURIComponent(story.id) + '#v2-reader';
         read.setAttribute('aria-label', 'Leer cuento completo: ' + story.name);
@@ -19,9 +19,10 @@
         resume.type = 'button';
         resume.dataset.story = story.id;
         resume.hidden = true;
-        info.append(el('h3', story.name), el('p', story.synopsis),
-            el('p', `${story.city} · ${story.minutes} min de lectura`, 'cuento-datos'), read, resume);
-        card.append(cover, info);
+        info.append(el('h3', story.name),
+            el('p', `${story.city} · ${story.chapters.length} capítulos · ${story.minutes} min`, 'cuento-datos'),
+            el('p', story.synopsis));
+        card.append(cover, info, read, resume);
         $('#coleccion').append(card);
     }
 })();
