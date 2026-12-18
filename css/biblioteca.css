@@ -91,3 +91,45 @@
     .subsecciones {padding-inline:4px; column-gap:10px}
     #books .physical-book .leer-libro {padding-inline:14px}
 }
+
+#cuentos[hidden], .retomar-cuento[hidden] {display:none}
+#cuentos {
+    background:linear-gradient(#100c09, #251912);
+    padding:32px 0 52px;
+}
+#titulo-cuentos {margin:0; color:#ffdfaf; font:700 clamp(2.4rem,4vw,4rem)/1 var(--lab-type)}
+.cuento {
+    display:grid;
+    grid-template-columns: minmax(150px, 30%) 1fr;
+    align-items:center;
+    gap:clamp(20px,5vw,64px);
+    max-width:900px;
+    margin:24px auto 0;
+    padding:clamp(18px,4vw,46px);
+    background:radial-gradient(ellipse at left, #48301f, #19120f 80%);
+    border:1px solid #aa7549;
+    outline:1px solid #805632;
+    outline-offset:-7px;
+}
+.cuento img {width:100%; height:auto; box-shadow:0 12px 24px #0009}
+.cuento h3 {margin:0; color:#ffe2b7; font:700 clamp(2rem,4vw,3rem)/1.08 var(--lab-type)}
+.cuento p {color:#fff1dc; font:1.12rem/1.6 var(--lab-copy)}
+.cuento .cuento-datos {color:#efbd8b; font-size:1rem}
+.leer-cuento, .retomar-cuento {
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    margin:4px 8px 4px 0;
+    padding:10px 16px;
+    background:#f3bf85;
+    color:#22140b;
+    font:700 1rem/1.4 var(--lab-copy);
+    border:1px solid #f3bf85;
+    cursor:pointer;
+}
+.retomar-cuento {background:#211a17; color:#ffe3bf}
+.cuento :is(a,button):hover {text-decoration:underline}
+@media (max-width:640px) {
+    .cuento {grid-template-columns:1fr; text-align:center}
+    .cuento img {width:min(60%,180px); justify-self:center}
+}

@@ -8,6 +8,9 @@
 
     const samples = window.LHDD_LECTURAS;
     const { novels } = window.LHDD.market;
+    // Las novelas se seleccionan por índice numérico y los cuentos por slug.
+    const stories = new Map(window.LHDD_CUENTOS.map(story => [story.id, story]));
+    const storyButtons = $$('.retomar-cuento');
     const shortcut = $('#retomar');
     const resume = $('#reader-resume');
     const status = $('#reader-status');
@@ -24,6 +27,7 @@
     let size = Number.isInteger(preferences.size) && sizes[preferences.size] ? preferences.size : 2;
 
     function content(book, part) {
+        if (stories.has(book)) return stories.get(book).chapters[part].blocks;
         const value = samples[book][part + 1];
         return Array.isArray(value) ? value : [value];
     }
@@ -43,27 +47,49 @@
         flush();
         bi = book;
         pi = part;
-        const sample = samples[bi];
-        const total = sample.length - 1;
+        const story = stories.get(book);
+        const work = story || novels[book];
+        const total = story ? story.chapters.length : samples[book].length - 1;
+        const title = story ? story.chapters[part].title : samples[book][0];
+        const label = story ? 'Capítulo' : 'Fragmento';
         status.textContent = '';
-
         intentUntil = current = 0;
-        const novel = novels[bi];
+        reader.classList.toggle('story', !!story);
+        $('.reader-heading a').href = story ? '#cuentos' : '#books';
+        $('.reader-navigation').setAttribute('aria-label', story ? 'Capítulos' : 'Fragmentos');
         const front = el('div', undefined, 'reader-front');
-        const cover = blockElement({...novel, src: novel.img, alt: ''});
-        front.append(cover, el('div', novel.name), el('h3', sample[0]));
+        const cover = blockElement(story ? story.cover : {...work, src: work.img, alt: ''});
+        front.append(cover, el('div', work.name), el('h3', title));
         const text = el('div', undefined, 'reader-text');
-        blocks = content(bi, pi).map(blockElement);
-        text.append(el('div', `Fragmento ${pi + 1} de ${total}`, 'v2-compact'), ...blocks);
+        blocks = content(book, part).map(blockElement);
+        text.append(el('div', `${label} ${part + 1} de ${total}`, 'v2-compact'), ...blocks);
         page.replaceChildren(front, text);
+        if (story && part === total - 1) {
+            const end = el('nav', undefined, 'story-end');
+            end.setAttribute('aria-label', 'Al terminar el cuento');
+            for (const [name, href] of [['Volver a la biblioteca', '#cuentos'], ...(window.LHDD_ENLACES_CUENTOS[story.id] || [])]) {
+                const link = el('a', name);
+                link.href = href;
+                end.append(link);
+            }
+            page.append(end);
+        }
         $$('button', $('#reader-tabs')).forEach((b, i) => b.setAttribute('aria-pressed', String(i === bi)));
         $('#reader-prev').disabled = pi === 0;
         $('#reader-next').disabled = pi === total - 1;
+        updateBookmark();
     }
 
     // Los enlaces originales sin «fragmento» abren la primera página.
     function readerUrl(book, part) {
         const url = new URL(location.href);
+        for (const key of ['libro', 'fragmento', 'cuento', 'capitulo'])
+            url.searchParams.delete(key);
+        if (stories.has(book)) {
+            url.searchParams.set('cuento', book);
+            if (part) url.searchParams.set('capitulo', stories.get(book).chapters[part].id);
+            return url;
+        }
         url.searchParams.set('libro', book + 1);
         if (part === 0)
             url.searchParams.delete('fragmento');
@@ -81,12 +107,17 @@
         if (location.hash !== '#v2-reader' && document.body.classList.contains('reading-focus'))
             toggleFocus(false);
         const params = new URLSearchParams(location.search);
+        const story = stories.get(params.get('cuento'));
+        if (story) {
+            const index = story.chapters.findIndex(c => c.id === params.get('capitulo'));
+            render(story.id, Math.max(0, index));
+        }
         const requested = Number(params.get('libro')) - 1;
         const book = validPosition(requested, 0) ? requested : 0;
         const part = Number(params.get('fragmento')) - 1;
         const validPart = validPosition(requested, part);
-        render(book, validPart ? part : 0);
-        if (params.has('libro') || params.has('fragmento')) {
+        if (!story) render(book, validPart ? part : 0);
+        if (story || params.has('libro') || params.has('fragmento') || params.has('cuento')) {
             const url = readerUrl(bi, pi);
             if (url.href !== location.href)
                 history.replaceState(history.state, '', url);
@@ -112,11 +143,12 @@
     }
 
     // Elegir una muestra en la estantería sí expresa intención de lectura.
-    $$('#books .leer-libro').forEach(link => link.addEventListener('click', event => {
+    $$('#books .leer-libro, .leer-cuento').forEach(link => link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0)
             return;
-        const book = Number(new URL(link.href).searchParams.get('libro')) - 1;
-        if (!validPosition(book, 0)) return;
+        const params = new URL(link.href).searchParams;
+        const book = params.get('cuento') || Number(params.get('libro')) - 1;
+        if (!stories.has(book) && !validPosition(book, 0)) return;
         event.preventDefault();
         navigate(book, 0);
         earn('reader');
@@ -132,9 +164,21 @@
         earn('reader');
     };
     // Los fragmentos actuales solo tienen ordinal dentro de su novela.
-    function position(key) {
-        const data = load(key, null);
+    function storageKey(key, book) {
+        return stories.has(book) ? `story:${book}:${key}` : key;
+    }
+
+    function position(key, bookId) {
+        const data = load(storageKey(key, bookId), null);
         if (!data) return;
+        const story = stories.get(bookId);
+        if (story) {
+            const part = story.chapters.findIndex(c => c.id === data.chapter);
+            if (data.version === 1 && data.story === bookId && part >= 0 &&
+                Number.isInteger(data.block) && data.block >= 0 && data.block < content(bookId, part).length)
+                return {bi: bookId, pi: part, block: data.block};
+            return;
+        }
         if (data.version === 2) {
             const book = novels.findIndex(n => n.id === data.work);
             const { pi: part, block } = data;
@@ -147,19 +191,29 @@
     }
 
     function updateBookmark() {
-        const manual = position('bookmark');
-        const last = position('reading') || manual;
+        const novel = position('reading') || position('bookmark');
+        shortcut.hidden = !novel;
+        if (novel)
+            $('span', shortcut).textContent = `${novels[novel.bi].name} · Fragmento ${novel.pi + 1}`;
+        for (const button of storyButtons) {
+            const id = button.dataset.story;
+            const last = position('reading', id) || position('bookmark', id);
+            button.hidden = !last;
+            if (last) button.textContent = 'Continuar · Capítulo ' + (last.pi + 1);
+        }
+        const manual = position('bookmark', bi);
         mark.hidden = !manual;
-        shortcut.hidden = resume.hidden = !last;
-        if (last)
-            $('span', shortcut).textContent = `${novels[last.bi].name} · Fragmento ${last.pi + 1}`;
+        resume.hidden = !(position('reading', bi) || manual);
     }
 
     function remember(manual = false) {
-        const data = { version: 2, work: novels[bi].id, bi, pi, block: current };
-        const saved = save('reading', data);
+        const story = stories.get(bi);
+        const data = story
+            ? { version: 1, story: bi, chapter: story.chapters[pi].id, block: current }
+            : { version: 2, work: novels[bi].id, bi, pi, block: current };
+        const saved = save(storageKey('reading', bi), data);
         if (manual) {
-            if (save('bookmark', data)) {
+            if (save(storageKey('bookmark', bi), data)) {
                 status.textContent = 'Marcapáginas guardado.';
                 earn('reader');
             } else {
@@ -171,12 +225,16 @@
     }
 
     $('#reader-save').onclick = () => remember(true);
-    shortcut.onclick = resume.onclick = mark.onclick = event => {
-        const last = event.currentTarget === mark ? position('bookmark') :
-            position('reading') || position('bookmark');
+    function resumeFrom(event) {
+        const source = event.currentTarget;
+        const id = source === shortcut ? undefined : source.dataset.story || bi;
+        const last = source === mark ? position('bookmark', id) :
+            position('reading', id) || position('bookmark', id);
         if (last) navigate(last.bi, last.pi, last.block);
         else updateBookmark();
-    };
+    }
+    for (const control of [shortcut, resume, mark, ...storyButtons])
+        control.onclick = resumeFrom;
 
     // Solo un gesto de lectura habilita el guardado al terminar el desplazamiento.
     function readingGesture() {
@@ -256,7 +314,6 @@
     window.addEventListener('storage', updateBookmark);
     window.addEventListener('pageshow', updateBookmark);
     applySettings(preferences.dark === true, false);
-    updateBookmark();
     window.addEventListener('popstate', restore);
     restore();
 })();

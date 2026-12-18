@@ -13,6 +13,10 @@
             const a = el('article', undefined, 'v2-panel');
             a.append(el('div', cat, 'eyebrow'), el('h3', title));
             let d = el('details');
+            if (title === 'Autómatas') {
+                a.id = 'automatas';
+                d.open = location.hash === '#automatas';
+            }
             d.append(el('summary', 'Leer entrada'), el('p', desc));
             d.addEventListener('toggle', () => {
                 if (d.open)

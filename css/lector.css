@@ -147,3 +147,23 @@
     background:#161211;
 }
 .reading-focus #v2-reader button {scroll-margin-top:80px}
+
+.story-end {
+    grid-column:1/-1;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    padding:16px;
+    border-top:1px solid #ba8456;
+}
+.story-end a {
+    padding:12px;
+    color:var(--imprint);
+    text-decoration:underline;
+    text-underline-offset:4px;
+}
+#v2-reader .story-end a:focus-visible {outline-color:var(--ink)}
+@media (min-width:960px) {
+    #v2-reader.story #reader-page {grid-template-columns:34% 66%}
+    .story .reader-front {position:sticky; top:80px; align-self:start}
+}
